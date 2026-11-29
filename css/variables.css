@@ -11,5 +11,5 @@
   --haut-bouton:52px;--zone-tactile:48px;--marge:16px;--haut-barre:72px;
   --ombre:0 2px 8px rgba(31,36,48,.07);--ombre-flottant:0 4px 12px rgba(31,36,48,.25);
   --police:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --texte-base:16px;--titre:24px;--duree:200ms;
+  --texte-base:16px;--titre:20px;--duree:200ms;
 }
