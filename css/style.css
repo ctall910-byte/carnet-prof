@@ -70,6 +70,22 @@ input.note.refus{border-color:var(--alerte);background:var(--alerte-fond)}
 .pastille.ok{background:var(--ok-fond);color:var(--ok)}
 .presence{min-width:116px;min-height:var(--zone-tactile);border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;background:var(--ok-fond);color:var(--ok)}
 .presence.absent{background:var(--alerte-fond);color:var(--alerte)}
+/* Cahier, calendrier, finances */
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:var(--zone-tactile);padding:0 14px;border:2px solid var(--vert);border-radius:var(--rayon-pastille);background:none;color:var(--vert);font-weight:700}
+.pastille.alerte{background:var(--alerte-fond);color:var(--alerte)}
+.pastille.attente{background:var(--attente-fond);color:var(--attente)}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:var(--marge);border-radius:var(--rayon-carte);font-weight:800}
+.stat b{font-size:22px;text-align:right}
+.stat.ok{background:var(--ok-fond);color:var(--ok)}.stat.du{background:var(--attente-fond);color:var(--attente)}.stat.imp{background:var(--alerte-fond);color:var(--alerte)}
+.nav-mois{margin-top:8px;text-transform:capitalize}
+.grille-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.grille-cal .sem{font-size:13px;font-weight:800;color:var(--texte-2)}
+.jour{position:relative;height:var(--zone-tactile);border:0;border-radius:12px;background:none;font-weight:700}
+.jour.auj{background:var(--vert-doux);color:var(--vert)}
+.jour.sel{background:var(--vert);color:#fff}
+.point{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ocre)}
+@media print{.entete,.barre,.noprint,.x,.message,.flottant{display:none!important}body{background:#fff;padding:0}.carte{box-shadow:none;animation:none}}
 /* État vide */
 .vide{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:40px var(--marge);color:var(--texte-2)}
 .vide svg{color:var(--vert);opacity:.7}
@@ -80,7 +96,7 @@ body.saisie .message{bottom:calc(var(--haut-bouton) + 3*var(--marge) + env(safe-
 /* Feuille de saisie */
 .fond-modal{position:fixed;inset:0;background:rgba(31,36,48,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
 .feuille{background:var(--carte);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:var(--marge) var(--marge) calc(var(--marge) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
-.feuille label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--texte-2)}
-.feuille input,.feuille select,.feuille textarea{min-height:var(--zone-tactile);padding:10px 12px;border:2px solid var(--trait);border-radius:12px;background:var(--fond);color:var(--texte);font-size:16px}
+.feuille label,.champs label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--texte-2)}
+.feuille input,.feuille select,.feuille textarea,.champs input,.champs select,.champs textarea{min-height:var(--zone-tactile);padding:10px 12px;border:2px solid var(--trait);border-radius:12px;background:var(--fond);color:var(--texte);font-size:16px}
 @keyframes monte{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}

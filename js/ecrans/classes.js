@@ -26,6 +26,7 @@ return entete(c.nom,{retour:['classes','','Classes'],droite:`<button class="text
 +`<main class="contenu">${c.resp||c.respTel?`<div class="carte">${contact('Responsable',c.resp,c.respTel)}</div>`:''}
 <h2 class="section">Notes</h2>${notes||'<p class="secondaire-texte">Aucune note. Touchez « + Note » pour en créer une.</p>'}
 <h2 class="section">Élèves (${c.eleves.length})</h2>${eleves?`<div class="carte">${eleves}</div>`:'<p class="secondaire-texte">Aucun élève. Importez un fichier Excel ou collez une liste.</p>'}
+<button class="btn" onclick="go('cahier','${c.id}')">Cahier de texte (${(c.cahier||[]).length})</button>
 <div class="grille2"><button class="btn" onclick="addEleve('${c.id}')">Ajouter un élève</button><label class="btn">Importer Excel<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="importXls('${c.id}',this.files[0])"></label><button class="btn" onclick="pasteList('${c.id}')">Coller une liste</button><button class="btn" onclick="exportClasse('${c.id}')">Exporter Excel</button></div>
 <button class="btn danger" onclick="delClasse('${c.id}')">Supprimer cette classe</button></main>
 <button class="flottant" onclick="addDevoir('${c.id}')">${ic('plus',20)} Note</button>`}
