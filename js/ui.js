@@ -9,7 +9,7 @@ argent:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12"
 plus3:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
 loupe:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
 gauche:'<path d="m15 18-6-6 6-6"/>',droite:'<path d="m9 18 6-6-6-6"/>',
-plus:'<path d="M5 12h14M12 5v14"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',coche:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
 crayon:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
 immeuble:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>',
 bas:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
@@ -20,6 +20,7 @@ const ic=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="no
 function entete(titre,o={}){const r=o.retour;
 return`<header class="entete">${r?`<button class="retour" onclick="go('${r[0]}'${r[1]?`,'${r[1]}'`:''})">${ic('gauche')}${esc(r[2])}</button>`:''}<div class="ligne"><h1>${esc(titre)}</h1>${o.droite||''}</div>${o.sous?`<p class="sous">${o.sous}</p>`:''}${o.bas||''}</header>`}
 
+const LOGO='<svg class="logo" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1B6B57"/><path d="M150 112h170l62 62v206a26 26 0 0 1-26 26H150a26 26 0 0 1-26-26V138a26 26 0 0 1 26-26z" fill="#F7F4EE"/><path d="M320 112v36a26 26 0 0 0 26 26h36z" fill="#D9D3C4"/><g fill="#1B6B57"><rect x="164" y="214" width="170" height="20" rx="10"/><rect x="164" y="266" width="170" height="20" rx="10"/><rect x="164" y="318" width="110" height="20" rx="10"/></g><circle cx="378" cy="380" r="62" fill="#E0A030" stroke="#1B6B57" stroke-width="12"/><path d="m352 380 20 20 36-40" fill="none" stroke="#1F2430" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pastille=(t,c='')=>`<span class="pastille ${c}">${esc(t)}</span>`;
 
 function contact(role,nom,t){if(!nom&&!t)return'';const d=tel(t),q=esc(nom||role);

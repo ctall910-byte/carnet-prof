@@ -63,6 +63,13 @@ button.carte{border:0;text-align:left;width:100%}
 input.note{width:84px;height:var(--zone-tactile);text-align:center;font-size:18px;font-weight:700;border:2px solid var(--trait);border-radius:12px;background:var(--fond)}
 input.note.refus{border-color:var(--alerte);background:var(--alerte-fond)}
 .bas-saisie{position:fixed;left:0;right:0;bottom:0;padding:var(--marge) var(--marge) calc(var(--marge) + env(safe-area-inset-bottom,0px));background:var(--fond);border-top:1px solid var(--trait);z-index:6}
+/* Aujourd'hui et appel */
+.logo{width:40px;height:40px;border-radius:10px;border:2px solid rgba(255,255,255,.5);flex:none}
+.haut-date{display:flex;align-items:center;gap:10px;font-weight:700}
+.heure{font-size:14px;font-weight:800;color:var(--vert)}
+.pastille.ok{background:var(--ok-fond);color:var(--ok)}
+.presence{min-width:116px;min-height:var(--zone-tactile);border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;background:var(--ok-fond);color:var(--ok)}
+.presence.absent{background:var(--alerte-fond);color:var(--alerte)}
 /* État vide */
 .vide{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:40px var(--marge);color:var(--texte-2)}
 .vide svg{color:var(--vert);opacity:.7}
