@@ -12,3 +12,6 @@ GitHub : déposer tout le contenu de ce dossier à la racine du dépôt. Vercel 
 
 ## Si une page ne se met pas à jour
 Vérifier sur GitHub que les fichiers sont à la **racine** du dépôt (pas dans un sous-dossier `carnet-prof/`), puis rouvrir l’appli deux fois.
+
+## À chaque mise à jour
+Changer le numéro de version à 3 endroits : `VERSION` dans `js/app.js`, `V` dans `sw.js`, et les `?v=` dans `index.html`. Le numéro s'affiche au démarrage et dans Plus > Réglages.

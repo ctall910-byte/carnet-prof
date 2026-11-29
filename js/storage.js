@@ -8,10 +8,12 @@ const Store=(()=>{
     const r=indexedDB.open(DB,1);
     r.onupgradeneeded=()=>r.result.createObjectStore(ST);
     r.onsuccess=()=>ok(db=r.result);r.onerror=()=>ko(r.error)});
-  const put=d=>open().then(x=>new Promise((ok,ko)=>{
-    const q=x.transaction(ST,'readwrite');q.objectStore(ST).put(d,KEY);
+  const put=(d,k=KEY)=>open().then(x=>new Promise((ok,ko)=>{
+    const q=x.transaction(ST,'readwrite');q.objectStore(ST).put(d,k);
     q.oncomplete=ok;q.onerror=()=>ko(q.error)}));
   return{
+    ecrire:(k,v)=>put(v,k),
+    async lire(k){const x=await open();return new Promise((ok,ko)=>{const r=x.transaction(ST).objectStore(ST).get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})},
     async load(){
       if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
       try{
