@@ -3,9 +3,10 @@ let moisFin=null;
 const mfin=()=>moisFin||(moisFin=cle().slice(0,7));
 const chFin=d=>{moisFin=decaler(mfin(),d);render()};
 const hk=(m,e)=>m+'|'+e;
-function calc(e,m){const h=S.heures[hk(m,e.id)]||{h:0,s:0},t=num(e.taux),ts=e.tauxSup?num(e.tauxSup):t,du=h.h*t+h.s*ts;
-const recu=S.paiements.filter(p=>p.etabId==e.id&&p.mois==m).reduce((a,p)=>a+p.montant,0);return{h:h.h,s:h.s,t,ts,du,recu,reste:du-recu}}
-function totaux(m){let recu=0,du=0,imp=0;const ms=new Set([...Object.keys(S.heures).map(k=>k.split('|')[0]),...S.paiements.map(p=>p.mois)]);
+const auto=(e,m)=>S.classes.filter(c=>c.etabId==e.id).reduce((a,c)=>a+Object.keys(c.faits||{}).filter(d=>d.startsWith(m)).reduce((b,d)=>b+(c.faits[d]||0),0),0);
+function calc(e,m){const man=S.heures[hk(m,e.id)]||{h:0,s:0},au=auto(e,m),h={h:au+(man.h||0),s:man.s||0},t=num(e.taux),ts=e.tauxSup?num(e.tauxSup):t,du=h.h*t+h.s*ts;
+const recu=S.paiements.filter(p=>p.etabId==e.id&&p.mois==m).reduce((a,p)=>a+p.montant,0);return{h:h.h,s:h.s,auto:au,t,ts,du,recu,reste:du-recu}}
+function totaux(m){let recu=0,du=0,imp=0;const ms=new Set([...Object.keys(S.heures).map(k=>k.split('|')[0]),...S.paiements.map(p=>p.mois),...S.classes.flatMap(c=>Object.keys(c.faits||{}).map(d=>d.slice(0,7)))]);
 S.etabs.forEach(e=>{const c=calc(e,m);recu+=c.recu;du+=Math.max(0,c.reste);ms.forEach(x=>{if(x<m)imp+=Math.max(0,calc(e,x).reste)})});return{recu,du,imp}}
 
 function etat(c,m){if(!c.du&&!c.recu)return'';if(c.reste<=0)return pastille('✓ À jour','ok');return m<cle().slice(0,7)?pastille('✗ Impayé','alerte'):pastille('Dû','attente')}
@@ -13,13 +14,13 @@ function etat(c,m){if(!c.du&&!c.recu)return'';if(c.reste<=0)return pastille('✓
 function eFin(){const m=mfin(),t=totaux(m);
 const cartes=S.etabs.map(e=>{const c=calc(e,m);
 return`<div class="carte pile"><div class="ligne"><span class="titre-carte">${esc(e.nom)}</span>${etat(c,m)}</div>
-${c.t?`<p class="secondaire-texte">Taux horaire : ${fcfa(c.t)} · ${c.h} h faites · ${c.s} h supplémentaires</p><div class="ligne"><span>Dû</span><b>${fcfa(c.du)}</b></div><div class="ligne"><span>Reçu</span><b>${fcfa(c.recu)}</b></div>`:`<p class="secondaire-texte">Renseignez d’abord le taux horaire.</p><button class="btn" onclick="editEtab('${e.id}')">Modifier l’établissement</button>`}
+${c.t?`<p class="secondaire-texte">Taux horaire : ${fcfa(c.t)} · ${fh(c.h)} h faites (dont ${fh(c.auto)} h de cours notés) · ${fh(c.s)} h supplémentaires</p><div class="ligne"><span>Dû</span><b>${fcfa(c.du)}</b></div><div class="ligne"><span>Reçu</span><b>${fcfa(c.recu)}</b></div>`:`<p class="secondaire-texte">Renseignez d’abord le taux horaire.</p><button class="btn" onclick="editEtab('${e.id}')">Modifier l’établissement</button>`}
 ${c.t?`<div class="grille2"><button class="btn" onclick="saisirHeures('${e.id}')">Saisir les heures</button><button class="btn" onclick="notePaiement('${e.id}')">Noter un paiement</button></div><button class="btn principal" onclick="go('releve','${e.id}')">Générer le relevé</button>`:''}</div>`}).join('');
 return entete('Finances',{bas:navMois(m,'chFin')})
 +`<main class="contenu">${S.etabs.length?`<div class="stat ok"><span>✓ Reçu</span><b>${fcfa(t.recu)}</b></div><div class="stat du"><span>Dû</span><b>${fcfa(t.du)}</b></div><div class="stat imp"><span>✗ Impayé (mois précédents)</span><b>${fcfa(t.imp)}</b></div>${cartes}`:vide('argent','Ajoutez d’abord un établissement avec son taux horaire.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button>')}</main>`}
 
 function saisirHeures(id){const m=mfin(),v=S.heures[hk(m,id)]||{h:'',s:''};
-form('Heures de '+moisLib(m),[['h','Heures faites','inputmode=decimal'],['s','Heures supplémentaires','inputmode=decimal']],v,o=>{S.heures[hk(m,id)]={h:num(o.h),s:num(o.s)};save();render()})}
+form('Heures de '+moisLib(m),[['h','Autres heures faites (en plus des cours notés)','inputmode=decimal'],['s','Heures supplémentaires','inputmode=decimal']],v,o=>{S.heures[hk(m,id)]={h:num(o.h),s:num(o.s)};save();render()})}
 function notePaiement(id){const m=mfin();
 form('Noter un paiement ('+moisLib(m)+')',[['montant','Montant reçu (FCFA)','required inputmode=numeric'],['date','Date de réception','type=date']],{date:cle()},o=>{const n=num(o.montant);if(!(n>0)){message('Montant invalide');return false}
 S.paiements.push({id:uid(),etabId:id,mois:m,date:o.date||cle(),montant:n});save();render();message('Paiement noté ✓')})}
@@ -30,7 +31,7 @@ const m=mfin(),c=calc(e,m),ps=S.paiements.filter(p=>p.etabId==e.id&&p.mois==m).s
 const L=(a,b)=>`<div class="ligne"><span>${a}</span><b>${b}</b></div>`;
 return entete('Relevé',{retour:['fin','','Finances'],sous:esc(e.nom)+' · '+moisLib(m)})
 +`<main class="contenu"><div class="carte pile"><h2>${esc(e.nom)}</h2><p class="secondaire-texte">Relevé de ${moisLib(m)}</p>
-${L('Heures faites ('+c.h+' h × '+fcfa(c.t)+')',fcfa(c.h*c.t))}${L('Heures supplémentaires ('+c.s+' h × '+fcfa(c.ts)+')',fcfa(c.s*c.ts))}${L('Total dû',fcfa(c.du))}
+${L('Heures faites ('+fh(c.h)+' h × '+fcfa(c.t)+')',fcfa(c.h*c.t))}${L('Heures supplémentaires ('+fh(c.s)+' h × '+fcfa(c.ts)+')',fcfa(c.s*c.ts))}${L('Total dû',fcfa(c.du))}
 <h2>Paiements reçus</h2>${ps.length?ps.map(p=>`<div class="ligne"><span>${esc(dateCourte(p.date))}</span><span><b>${fcfa(p.montant)}</b><button class="x" aria-label="Supprimer ce paiement" onclick="delPaiement('${p.id}')">${ic('x',18)}</button></span></div>`).join(''):'<p class="secondaire-texte">Aucun paiement noté.</p>'}
 ${L('Total reçu',fcfa(c.recu))}${L(c.reste>0?'✗ Reste à payer':'✓ À jour',fcfa(Math.max(0,c.reste)))}</div>
 <button class="btn principal noprint" onclick="print()">Imprimer ou partager en PDF</button></main>`}

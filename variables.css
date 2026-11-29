@@ -6,10 +6,13 @@
   --ok:#1B6E40;--ok-fond:#E6F4EC;
   --alerte:#B02E2E;--alerte-fond:#FBE9E9;
   --attente:#8A5A00;--attente-fond:#FFF4DC;
-  --whatsapp:#25D366;
+  --whatsapp:#25D366;--vert-lien:#1B6B57;--sur-ocre:#1F2430;--message-fond:#1F2430;color-scheme:light;
   --rayon-carte:16px;--rayon-bouton:14px;--rayon-pastille:10px;
   --haut-bouton:52px;--zone-tactile:48px;--marge:16px;--haut-barre:72px;
   --ombre:0 2px 8px rgba(31,36,48,.07);--ombre-flottant:0 4px 12px rgba(31,36,48,.25);
   --police:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --texte-base:16px;--titre:24px;--duree:200ms;
+  --texte-base:16px;--titre:20px;--duree:200ms;
 }
+/* Mode sombre : mêmes noms, autres valeurs. */
+:root[data-theme="sombre"]{--vert-lien:#6FD3B3;--vert-doux:#1F3A32;--fond:#101714;--carte:#1A2420;--texte:#ECF1EE;--texte-2:#A9B6B0;--trait:#2B3833;--ok:#6FD39A;--ok-fond:#183A28;--alerte:#FF9A9A;--alerte-fond:#4A1E1E;--attente:#F2C46B;--attente-fond:#46361A;--message-fond:#2F3D37;color-scheme:dark;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="clair"]){--vert-lien:#6FD3B3;--vert-doux:#1F3A32;--fond:#101714;--carte:#1A2420;--texte:#ECF1EE;--texte-2:#A9B6B0;--trait:#2B3833;--ok:#6FD39A;--ok-fond:#183A28;--alerte:#FF9A9A;--alerte-fond:#4A1E1E;--attente:#F2C46B;--attente-fond:#46361A;--message-fond:#2F3D37;color-scheme:dark;}}
