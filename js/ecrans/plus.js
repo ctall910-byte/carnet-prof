@@ -1,7 +1,7 @@
 /* Onglet « Plus » : établissements, sauvegarde et restauration, export Excel. */
 const rang=(i,t,a)=>`<button class="carte rang" onclick="${a}"><span class="icone">${ic(i)}</span><span class="texte">${t}</span>${ic('droite',20)}</button>`;
 
-function ePlus(){return entete('Plus')+`<main class="contenu">${rang('immeuble','Établissements',"go('etabs')")}${rang('bas','Sauvegarde et restauration',"go('sauve')")}${rang('bas','Export Excel',"go('export')")}</main>`}
+function ePlus(){return entete('Plus')+`<main class="contenu">${rang('immeuble','Établissements',"go('etabs')")}${rang('bas','Sauvegarde et restauration',"go('sauve')")}${rang('bas','Export Excel',"go('export')")}${rang('soleil','Réglages (apparence)',"go('reglages')")}</main>`}
 
 function eSauve(){return entete('Sauvegarde et restauration',{retour:['plus','','Plus']})
 +`<main class="contenu"><div class="carte"><p>Vos données sont enregistrées dans ce téléphone. Faites une sauvegarde régulière et gardez le fichier dans votre Drive ou envoyez-le sur WhatsApp.</p><p class="secondaire-texte" style="margin-top:8px">Dernière sauvegarde : ${S.saved?dateFr(S.saved):'jamais'}</p></div><button class="btn principal" onclick="backup()">Enregistrer une sauvegarde</button><label class="btn">Restaurer une sauvegarde<input type="file" hidden onchange="restore(this.files[0])"></label></main>`}

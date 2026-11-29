@@ -1,5 +1,5 @@
 /* État de l'appli et petites fonctions communes. La forme des données ne change pas. */
-let S={etabs:[],classes:[],saved:null},V={n:'classes'};
+let S={etabs:[],classes:[],saved:null},V={n:'auj'};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cl=id=>S.classes.find(c=>c.id==id),et=id=>S.etabs.find(e=>e.id==id);

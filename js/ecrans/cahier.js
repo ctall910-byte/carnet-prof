@@ -15,5 +15,5 @@ function ajoutPhrase(i){const t=document.getElementById('l-contenu');t.value+=(t
 function saveLecon(){const c=cl(V.id),t=document.getElementById('l-titre').value.trim();if(!t){message('Écrivez le titre de la leçon.');return}
 const o={date:document.getElementById('l-date').value||cle(),titre:t,contenu:document.getElementById('l-contenu').value.trim()};
 c.cahier=c.cahier||[];const x=c.cahier.find(y=>y.id==V.d);if(x)Object.assign(x,o);else c.cahier.push({id:uid(),...o});
-save();const id=c.id;go('cahier',id);message('Leçon enregistrée ✓')}
+marquerLecon(c,o.date);save();const id=c.id;go('cahier',id);message('Leçon enregistrée ✓')}
 function delLecon(){const id=V.id,d=V.d;annulable('Leçon supprimée',()=>{const c=cl(id);c.cahier=c.cahier.filter(y=>y.id!=d);V={n:'cahier',id}})}

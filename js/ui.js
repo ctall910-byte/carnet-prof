@@ -13,12 +13,13 @@ plus:'<path d="M5 12h14M12 5v14"/>',coche:'<path d="M20 6 9 17l-5-5"/>',x:'<path
 crayon:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
 immeuble:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>',
 bas:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+soleil:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
 eleves:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'};
 const ic=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
 /* retour = [écran, id, libellé] */
 function entete(titre,o={}){const r=o.retour;
-return`<header class="entete">${r?`<button class="retour" onclick="go('${r[0]}'${r[1]?`,'${r[1]}'`:''})">${ic('gauche')}${esc(r[2])}</button>`:''}<div class="ligne"><h1>${esc(titre)}</h1>${o.droite||''}</div>${o.sous?`<p class="sous">${o.sous}</p>`:''}${o.bas||''}</header>`}
+return`<header class="entete">${r?`<button class="retour" onclick="retour('${r[0]}','${r[1]||''}')">${ic('gauche')}${esc(r[2])}</button>`:''}<div class="ligne"><h1>${esc(titre)}</h1>${o.droite||''}</div>${o.sous?`<p class="sous">${o.sous}</p>`:''}${o.bas||''}</header>`}
 
 const LOGO='<svg class="logo" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1B6B57"/><path d="M150 112h170l62 62v206a26 26 0 0 1-26 26H150a26 26 0 0 1-26-26V138a26 26 0 0 1 26-26z" fill="#F7F4EE"/><path d="M320 112v36a26 26 0 0 0 26 26h36z" fill="#D9D3C4"/><g fill="#1B6B57"><rect x="164" y="214" width="170" height="20" rx="10"/><rect x="164" y="266" width="170" height="20" rx="10"/><rect x="164" y="318" width="110" height="20" rx="10"/></g><circle cx="378" cy="380" r="62" fill="#E0A030" stroke="#1B6B57" stroke-width="12"/><path d="m352 380 20 20 36-40" fill="none" stroke="#1F2430" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pastille=(t,c='')=>`<span class="pastille ${c}">${esc(t)}</span>`;
@@ -39,7 +40,7 @@ tm=setTimeout(()=>m.remove(),annuler?5000:2500)}
 const champ=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8"></textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;
 function form(t,f,v,ok,sup){const d=document.createElement('div');d.className='fond-modal';
 d.innerHTML=`<form class="feuille"><h2>${t}</h2>${f.map(x=>champ(x,v)).join('')}<button class="btn principal">Enregistrer</button>${sup?'<button type="button" class="btn danger" data-sup>Supprimer</button>':''}<button type="button" class="btn" data-ann>Annuler</button></form>`;
-document.body.appendChild(d);const fm=d.firstChild,fermer=()=>d.remove();
+pousse({m:1});document.body.appendChild(d);const fm=d.firstChild,fermer=()=>{d.remove();if(history.state&&history.state.m)history.back()};
 fm.querySelector('[data-ann]').onclick=fermer;d.onclick=e=>{if(e.target==d)fermer()};
 if(sup)fm.querySelector('[data-sup]').onclick=()=>{fermer();sup()};
 fm.onsubmit=e=>{e.preventDefault();const o={};new FormData(fm).forEach((x,k)=>o[k]=String(x).trim());if(ok(o)!==false)fermer()};
