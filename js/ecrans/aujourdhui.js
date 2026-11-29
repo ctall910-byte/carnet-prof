@@ -3,7 +3,8 @@ const JOURS=['dim','lun','mar','mer','jeu','ven','sam'];
 const cle=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const joursDe=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/\b(lun|mar|mer|jeu|ven|sam|dim)/g)||[];
 const debut=h=>{const m=String(h||'').match(/(\d{1,2})\s*h\s*(\d{2})?/i);return m?+m[1]*60+(+m[2]||0):1e4};
-const coursDuJour=()=>{const j=JOURS[new Date().getDay()];return S.classes.filter(c=>joursDe(c.jours).includes(j)).sort((a,b)=>debut(a.heures)-debut(b.heures))};
+const coursLe=d=>{const j=JOURS[d.getDay()];return S.classes.filter(c=>joursDe(c.jours).includes(j)).sort((a,b)=>debut(a.heures)-debut(b.heures))};
+const coursDuJour=()=>coursLe(new Date());
 
 function eAuj(){const l=coursDuJour(),k=cle(),sansJour=S.classes.some(c=>!joursDe(c.jours).length);
 const cartes=l.map(c=>{const e=et(c.etabId)||{},a=(c.appels||{})[k];

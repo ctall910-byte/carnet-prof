@@ -9,7 +9,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
 h2{font-size:18px;font-weight:800}
 /* En-tête */
-.entete{background:var(--vert);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px);color:#fff;padding:calc(var(--marge) + env(safe-area-inset-top,0px)) var(--marge) 20px}
+.entete{position:sticky;top:0;z-index:7;background:var(--vert);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px);color:#fff;padding:calc(var(--marge) + env(safe-area-inset-top,0px)) var(--marge) 20px}
 .entete h1{font-size:var(--titre);font-weight:800;line-height:1.2}
 .entete .sous{margin-top:4px;font-size:14px}
 .retour,.texte-blanc{background:none;border:0;color:#fff;font-weight:700;min-height:var(--zone-tactile);display:flex;align-items:center;gap:4px}

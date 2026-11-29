@@ -5,7 +5,7 @@ function carteClasse(c){const e=et(c.etabId)||{};
 return`<div class="carte"><button class="carte-lien" onclick="go('classe','${c.id}')"><span class="ligne"><span class="titre-carte">${esc(c.nom)}</span>${pastille(nb(c.eleves.length,'élève'))}</span><span class="secondaire-texte">${esc(e.nom||'')}</span><span class="horaire">${horaire(c)}</span></button>${contact('Responsable',c.resp,c.respTel)}</div>`}
 
 function listeClasses(){const q=(V.q||'').trim().toLowerCase();
-if(!S.etabs.length)return vide('classes','Aucun établissement pour l’instant. Commençons par le premier.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button>');
+if(!S.etabs.length)return vide('classes','Aucun établissement pour l’instant. Commençons par le premier.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button><label class="btn">Restaurer une sauvegarde<input type="file" hidden onchange="restore(this.files[0])"></label>');
 if(!S.classes.length)return vide('classes','Aucune classe pour l’instant. Créons la première.');
 const l=S.classes.filter(c=>!q||(c.nom+' '+((et(c.etabId)||{}).nom||'')).toLowerCase().includes(q));
 return l.length?l.map(carteClasse).join(''):'<p class="secondaire-texte">Aucune classe trouvée.</p>'}
@@ -21,7 +21,7 @@ form(v?'Modifier la classe':'Ajouter une classe',[['etabId','Établissement','',
 function eClasse(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
 const e=et(c.etabId)||{};
 const notes=c.devoirs.map(d=>`<button class="carte carte-lien" onclick="go('notes','${c.id}','${d.id}')"><span class="ligne"><span class="titre-carte">${esc(d.titre)}</span>${pastille('/'+d.bareme)}</span><span class="ligne"><span class="secondaire-texte">${Object.keys(d.notes).length}/${c.eleves.length} notes</span>${d.type=='Note de compo'?pastille('Note de compo','compo'):''}</span></button>`).join('');
-const eleves=c.eleves.map((x,i)=>`<div class="eleve"><span class="nom">${i+1}. ${esc(x.nom)}</span><button class="x" aria-label="Retirer ${esc(x.nom)}" onclick="delEleve('${c.id}','${x.id}')">${ic('x',20)}</button></div>`).join('');
+const eleves=c.eleves.map((x,i)=>`<div class="eleve"><span class="nom">${i+1}. ${esc(x.nom)}</span><button class="x" aria-label="Modifier ${esc(x.nom)}" onclick="editEleve('${c.id}','${x.id}')">${ic('crayon',20)}</button><button class="x" aria-label="Retirer ${esc(x.nom)}" onclick="delEleve('${c.id}','${x.id}')">${ic('x',20)}</button></div>`).join('');
 return entete(c.nom,{retour:['classes','','Classes'],droite:`<button class="texte-blanc" onclick="editClasse('${c.id}')">${ic('crayon',20)} Modifier</button>`,sous:`${esc(e.nom||'')} · ${horaire(c)}`})
 +`<main class="contenu">${c.resp||c.respTel?`<div class="carte">${contact('Responsable',c.resp,c.respTel)}</div>`:''}
 <h2 class="section">Notes</h2>${notes||'<p class="secondaire-texte">Aucune note. Touchez « + Note » pour en créer une.</p>'}
@@ -32,6 +32,8 @@ return entete(c.nom,{retour:['classes','','Classes'],droite:`<button class="text
 <button class="flottant" onclick="addDevoir('${c.id}')">${ic('plus',20)} Note</button>`}
 
 function addEleve(cid){form('Ajouter un élève',[['nom','Nom et prénom','required']],null,o=>{cl(cid).eleves.push({id:uid(),nom:o.nom});save();render()})}
+function editEleve(cid,id){const x=cl(cid).eleves.find(e=>e.id==id);if(!x)return;
+form('Modifier l’élève',[['nom','Nom et prénom','required']],x,o=>{x.nom=o.nom;save();render()})}
 function delEleve(cid,id){annulable('Élève retiré',()=>{const k=cl(cid);k.eleves=k.eleves.filter(x=>x.id!=id);k.devoirs.forEach(d=>delete d.notes[id])})}
 function delClasse(id){annulable('Classe supprimée',()=>{S.classes=S.classes.filter(c=>c.id!=id);V={n:'classes'}})}
 
