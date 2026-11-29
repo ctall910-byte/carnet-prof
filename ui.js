@@ -1,0 +1,46 @@
+/* Pièces réutilisables : icônes Lucide, en-tête, pastille, contact, état vide, message, feuille de saisie. */
+const IC={
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+message:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+calendrier:'<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/>',
+classes:'<path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+horloge:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+argent:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+plus3:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+loupe:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+gauche:'<path d="m15 18-6-6 6-6"/>',droite:'<path d="m9 18 6-6-6-6"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',coche:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+crayon:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+immeuble:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>',
+bas:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+eleves:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'};
+const ic=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+/* retour = [écran, id, libellé] */
+function entete(titre,o={}){const r=o.retour;
+return`<header class="entete">${r?`<button class="retour" onclick="go('${r[0]}'${r[1]?`,'${r[1]}'`:''})">${ic('gauche')}${esc(r[2])}</button>`:''}<div class="ligne"><h1>${esc(titre)}</h1>${o.droite||''}</div>${o.sous?`<p class="sous">${o.sous}</p>`:''}${o.bas||''}</header>`}
+
+const LOGO='<svg class="logo" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1B6B57"/><path d="M150 112h170l62 62v206a26 26 0 0 1-26 26H150a26 26 0 0 1-26-26V138a26 26 0 0 1 26-26z" fill="#F7F4EE"/><path d="M320 112v36a26 26 0 0 0 26 26h36z" fill="#D9D3C4"/><g fill="#1B6B57"><rect x="164" y="214" width="170" height="20" rx="10"/><rect x="164" y="266" width="170" height="20" rx="10"/><rect x="164" y="318" width="110" height="20" rx="10"/></g><circle cx="378" cy="380" r="62" fill="#E0A030" stroke="#1B6B57" stroke-width="12"/><path d="m352 380 20 20 36-40" fill="none" stroke="#1F2430" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pastille=(t,c='')=>`<span class="pastille ${c}">${esc(t)}</span>`;
+
+function contact(role,nom,t){if(!nom&&!t)return'';const d=tel(t),q=esc(nom||role);
+return`<div class="contact"><div><span class="secondaire-texte">${role}</span><b>${esc(nom||'—')}</b></div>${d?`<a class="rond" href="tel:+${d}" aria-label="Appeler ${q}">${ic('phone')}</a><a class="rond wa" href="https://wa.me/${d}" aria-label="WhatsApp ${q}">${ic('message')}</a>`:''}</div>`}
+
+const vide=(i,t,b='')=>`<div class="vide">${ic(i,48)}<p>${t}</p>${b}</div>`;
+
+let tm;
+function message(t,annuler){clearTimeout(tm);const o=document.querySelector('.message');if(o)o.remove();
+const m=document.createElement('div');m.className='message';m.setAttribute('role','status');
+m.innerHTML=`<span>${esc(t)}</span>${annuler?'<button>Annuler</button>':''}`;document.body.appendChild(m);
+if(annuler)m.querySelector('button').onclick=()=>{m.remove();annuler()};
+tm=setTimeout(()=>m.remove(),annuler?5000:2500)}
+
+/* champs = [nom, libellé, attributs, options] ; options = ['texte'] ou [['valeur','texte']] */
+const champ=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8"></textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;
+function form(t,f,v,ok,sup){const d=document.createElement('div');d.className='fond-modal';
+d.innerHTML=`<form class="feuille"><h2>${t}</h2>${f.map(x=>champ(x,v)).join('')}<button class="btn principal">Enregistrer</button>${sup?'<button type="button" class="btn danger" data-sup>Supprimer</button>':''}<button type="button" class="btn" data-ann>Annuler</button></form>`;
+document.body.appendChild(d);const fm=d.firstChild,fermer=()=>d.remove();
+fm.querySelector('[data-ann]').onclick=fermer;d.onclick=e=>{if(e.target==d)fermer()};
+if(sup)fm.querySelector('[data-sup]').onclick=()=>{fermer();sup()};
+fm.onsubmit=e=>{e.preventDefault();const o={};new FormData(fm).forEach((x,k)=>o[k]=String(x).trim());if(ok(o)!==false)fermer()};
+const i=fm.querySelector('input,textarea');if(i)i.focus()}
