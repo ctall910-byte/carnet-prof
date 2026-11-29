@@ -8,4 +8,7 @@ GitHub : déposer tout le contenu de ce dossier à la racine du dépôt. Vercel 
 - `css/variables.css` : toutes les valeurs de style · `css/style.css` : composants
 - `js/etat.js` : données · `js/ui.js` : pièces communes · `js/storage.js` : enregistrement
 - `js/ecrans/` : un fichier par écran · `js/app.js` : navigation
-- `sw.js` : hors ligne (changer `V` à chaque mise à jour)
+- `sw.js` : hors ligne. La version en ligne passe toujours en premier ; changer `V` à chaque mise à jour reste conseillé
+
+## Si une page ne se met pas à jour
+Vérifier sur GitHub que les fichiers sont à la **racine** du dépôt (pas dans un sous-dossier `carnet-prof/`), puis rouvrir l’appli deux fois.

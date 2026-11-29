@@ -8,4 +8,7 @@ const b=document.getElementById('barre'),o=ONGLET[V.n];
 const plein=V.n=='notes'||V.n=='appel'||V.n=='lecon';document.body.classList.toggle('saisie',plein);b.hidden=plein;
 b.innerHTML=TABS.map(t=>`<button class="onglet"${o==t[0]?' aria-current="page"':''} onclick="go('${t[0]}')"><span class="puce">${ic(t[2])}</span>${t[1]}</button>`).join('')}
 Store.load().then(s=>{if(s)S=s;render()});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* Mise à jour automatique : on cherche une nouvelle version à chaque ouverture, et on recharge une fois quand elle est prête. */
+if('serviceWorker' in navigator){let rech=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rech)return;rech=true;location.reload()});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{}))}
