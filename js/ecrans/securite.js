@@ -1,0 +1,5 @@
+/* Sécurité : code PIN (créer, changer, supprimer). Le verrou lui-même est dans js/verrou.js. */
+function eSecurite(){const p=pinLu();
+return entete('Sécurité',{retour:['plus','','Plus']})+'<main class="contenu"><div class="carte pile">'+(p
+ ?'<p>✓ Code PIN actif</p><p class="secondaire-texte">Demandé à chaque ouverture, et au retour après plus d’une minute.</p><p class="secondaire-texte">'+(p.sh?'✓ Code de secours créé':'✗ Pas de code de secours : touchez « Changer le code » pour en créer un.')+'</p>'+(p.indice?'<p class="secondaire-texte">Indice : '+esc(p.indice)+'</p>':'')+'<button class="btn" onclick="changerPin()">Changer le code</button><button class="btn danger" onclick="supprimerPin()">Supprimer le code</button>'
+ :'<p class="secondaire-texte">Protégez l’appli : un code à 4 chiffres sera demandé à chaque ouverture.</p><button class="btn principal" onclick="creerPin()">Créer un code PIN</button>')+'</div></main>'}

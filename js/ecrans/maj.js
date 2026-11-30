@@ -1,0 +1,4 @@
+/* Mise à jour : version affichée, et bouton qui efface la copie gardée de l'appli (les données ne sont pas touchées). */
+function eMaj(){return entete('Mise à jour',{retour:['plus','','Plus']})
++`<main class="contenu"><div class="carte pile"><p>Version ${VERSION}</p><p class="secondaire-texte">Si vous ne voyez pas une nouveauté, touchez le bouton. Vos données ne sont pas touchées.</p><button class="btn principal" onclick="majForcee()">Chercher une mise à jour</button></div></main>`}
+async function majForcee(){message('Recherche de la mise à jour…');try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.href=location.pathname+'?maj='+Date.now()}

@@ -14,6 +14,7 @@ const fcfa=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')
 const num=x=>{const n=parseFloat(String(x||'').replace(/\s/g,'').replace(',','.'));return isNaN(n)?0:n};
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const moisLib=m=>{const p=m.split('-');return MOIS[+p[1]-1]+' '+p[0]};
+const deMois=m=>{const l=moisLib(m);return(/^[aeiouéh]/i.test(l)?'d’':'de ')+l};
 const decaler=(m,d)=>{const p=m.split('-').map(Number),x=new Date(p[0],p[1]-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
 const dateCourte=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
 const navMois=(m,f)=>`<div class="ligne nav-mois"><button class="texte-blanc" aria-label="Mois précédent" onclick="${f}(-1)">${ic('gauche')}</button><b>${moisLib(m)}</b><button class="texte-blanc" aria-label="Mois suivant" onclick="${f}(1)">${ic('droite')}</button></div>`;

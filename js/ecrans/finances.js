@@ -20,18 +20,25 @@ return entete('Finances',{bas:navMois(m,'chFin')})
 +`<main class="contenu">${S.etabs.length?`<div class="stat ok"><span>✓ Reçu</span><b>${fcfa(t.recu)}</b></div><div class="stat du"><span>Dû</span><b>${fcfa(t.du)}</b></div><div class="stat imp"><span>✗ Impayé (mois précédents)</span><b>${fcfa(t.imp)}</b></div>${cartes}`:vide('argent','Ajoutez d’abord un établissement avec son taux horaire.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button>')}</main>`}
 
 function saisirHeures(id){const m=mfin(),v=S.heures[hk(m,id)]||{h:'',s:''};
-form('Heures de '+moisLib(m),[['h','Autres heures faites (en plus des cours notés)','inputmode=decimal'],['s','Heures supplémentaires','inputmode=decimal']],v,o=>{S.heures[hk(m,id)]={h:num(o.h),s:num(o.s)};save();render()})}
+form('Heures '+deMois(m),[['h','Autres heures faites (en plus des cours notés)','inputmode=decimal'],['s','Heures supplémentaires','inputmode=decimal']],v,o=>{S.heures[hk(m,id)]={h:num(o.h),s:num(o.s)};save();render()})}
 function notePaiement(id){const m=mfin();
 form('Noter un paiement ('+moisLib(m)+')',[['montant','Montant reçu (FCFA)','required inputmode=numeric'],['date','Date de réception','type=date']],{date:cle()},o=>{const n=num(o.montant);if(!(n>0)){message('Montant invalide');return false}
 S.paiements.push({id:uid(),etabId:id,mois:m,date:o.date||cle(),montant:n});save();render();message('Paiement noté ✓')})}
+function editPaiement(id){const p=S.paiements.find(x=>x.id==id);if(!p)return;const avant=p.mois;
+form('Modifier le paiement',[['montant','Montant reçu (FCFA)','required inputmode=numeric'],['date','Date de réception','type=date'],['mois','Mois concerné','type=month required']],{montant:p.montant,date:p.date,mois:p.mois},o=>{const n=num(o.montant);if(!(n>0)){message('Montant invalide');return false}
+p.montant=n;p.date=o.date||p.date;p.mois=o.mois||p.mois;save();render();message(p.mois!=avant?'Paiement déplacé en '+moisLib(p.mois)+' ✓':'Paiement modifié ✓')},()=>delPaiement(id))}
+/* Le nom du PDF enregistré = le titre de la page au moment d'imprimer. */
+function imprimerReleve(){const e=et(V.id);if(!e)return;const t0=document.title;
+document.title=(e.nom+' - Relevé de paiement du mois '+deMois(mfin())).replace(/[\\\/:*?"<>|]+/g,' ');
+const fin=()=>{document.title=t0;removeEventListener('afterprint',fin)};addEventListener('afterprint',fin);setTimeout(fin,60000);print()}
 function delPaiement(id){annulable('Paiement supprimé',()=>{S.paiements=S.paiements.filter(p=>p.id!=id)})}
 
 function eReleve(){const e=et(V.id);if(!e){V={n:'fin'};return eFin()}
 const m=mfin(),c=calc(e,m),ps=S.paiements.filter(p=>p.etabId==e.id&&p.mois==m).sort((a,b)=>a.date.localeCompare(b.date));
 const L=(a,b)=>`<div class="ligne"><span>${a}</span><b>${b}</b></div>`;
 return entete('Relevé',{retour:['fin','','Finances'],sous:esc(e.nom)+' · '+moisLib(m)})
-+`<main class="contenu"><div class="carte pile"><h2>${esc(e.nom)}</h2><p class="secondaire-texte">Relevé de ${moisLib(m)}</p>
++`<main class="contenu"><div class="carte pile"><h2>${esc(e.nom)}</h2><p class="secondaire-texte">Relevé ${deMois(m)}</p>
 ${L('Heures faites ('+fh(c.h)+' h × '+fcfa(c.t)+')',fcfa(c.h*c.t))}${L('Heures supplémentaires ('+fh(c.s)+' h × '+fcfa(c.ts)+')',fcfa(c.s*c.ts))}${L('Total dû',fcfa(c.du))}
-<h2>Paiements reçus</h2>${ps.length?ps.map(p=>`<div class="ligne"><span>${esc(dateCourte(p.date))}</span><span><b>${fcfa(p.montant)}</b><button class="x" aria-label="Supprimer ce paiement" onclick="delPaiement('${p.id}')">${ic('x',18)}</button></span></div>`).join(''):'<p class="secondaire-texte">Aucun paiement noté.</p>'}
+<h2>Paiements reçus</h2>${ps.length?ps.map(p=>`<button class="ligne ligne-bouton" aria-label="Modifier ce paiement" onclick="editPaiement('${p.id}')"><span>${esc(dateCourte(p.date))}</span><span><b>${fcfa(p.montant)}</b> ${ic('crayon',16)}</span></button>`).join(''):'<p class="secondaire-texte">Aucun paiement noté.</p>'}
 ${L('Total reçu',fcfa(c.recu))}${L(c.reste>0?'✗ Reste à payer':'✓ À jour',fcfa(Math.max(0,c.reste)))}</div>
-<button class="btn principal noprint" onclick="print()">Imprimer ou partager en PDF</button></main>`}
+<button class="btn principal noprint" onclick="imprimerReleve()">Imprimer ou partager en PDF</button></main>`}

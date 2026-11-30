@@ -127,3 +127,5 @@ body.saisie .message{bottom:calc(var(--haut-bouton) + 3*var(--marge) + env(safe-
 .texte-lien{background:none;border:0;color:var(--vert-lien);font-weight:800;min-height:var(--zone-tactile)}
 .secours{font-size:30px;font-weight:800;letter-spacing:.12em;background:var(--vert-doux);color:var(--vert-lien);padding:16px 20px;border-radius:var(--rayon-carte);user-select:all}
 .indice{font-weight:700;background:var(--attente-fond);color:var(--attente);padding:8px 12px;border-radius:var(--rayon-pastille)}
+.tel{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--texte-2)}
+.ligne-bouton{width:100%;background:none;border:0;text-align:left;min-height:var(--zone-tactile);padding:0;color:inherit}

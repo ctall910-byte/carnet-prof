@@ -6,8 +6,8 @@ const d={id:uid(),titre:o.titre,type:o.type,bareme:b,notes:{}};c.devoirs.push(d)
 function eNotes(){const c=cl(V.id),d=c&&c.devoirs.find(x=>x.id==V.d);if(!d){V={n:'classes'};return eClasses()}
 const lignes=c.eleves.map((x,i)=>`<label class="eleve"><span class="nom">${i+1}. ${esc(x.nom)}</span><span class="err" aria-live="polite"></span><input class="note" inputmode="decimal" enterkeyhint="next" aria-label="Note de ${esc(x.nom)}" data-e="${x.id}" value="${d.notes[x.id]==null?'':d.notes[x.id]}" oninput="setNote(this,'${c.id}','${d.id}')" onkeydown="suiv(event)"></label>`).join('');
 return entete(d.titre,{retour:['classe',c.id,c.nom],sous:pastille('Barème /'+d.bareme,'blanc')+(d.type=='Note de compo'?' '+pastille('Note de compo','compo'):'')})
-+`<main class="contenu"><p class="secondaire-texte">Entrée passe à l’élève suivant. Une note ne peut pas dépasser ${d.bareme}.</p>${lignes?`<div class="carte">${lignes}</div>`:vide('eleves','Ajoutez d’abord des élèves à la classe.')}<button class="btn danger" onclick="delDevoir('${c.id}','${d.id}')">Supprimer cette note</button></main>
-<div class="bas-saisie"><button class="btn principal" onclick="finNotes()">Enregistrer les notes</button></div>`}
++`<main class="contenu"><p class="secondaire-texte">Entrée passe à l’élève suivant. Une note ne peut pas dépasser ${d.bareme}.</p>${lignes?`<div class="carte">${lignes}</div>`:vide('eleves','Ajoutez d’abord des élèves à la classe.')}</main>
+<div class="bas-saisie grille2"><button class="btn principal" onclick="finNotes()">Enregistrer</button><button class="btn danger" onclick="delDevoir('${c.id}','${d.id}')">Supprimer</button></div>`}
 
 function setNote(i,cid,did){const d=cl(cid).devoirs.find(x=>x.id==did),v=i.value.trim().replace(',','.'),err=i.parentNode.querySelector('.err');
 if(v===''){delete d.notes[i.dataset.e];i.classList.remove('refus');err.textContent='';save();return}
