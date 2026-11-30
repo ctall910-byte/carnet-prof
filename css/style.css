@@ -110,3 +110,20 @@ body.saisie .message{bottom:calc(var(--haut-bouton) + 3*var(--marge) + env(safe-
 #demarrage b{font-size:28px;font-weight:800}
 #demarrage small{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));opacity:.8;font-size:13px}
 @media print{:root:root:root{--fond:#fff;--carte:#fff;--texte:#1F2430;--texte-2:#5F6675;--trait:#E6E1D6;--ok:#1B6E40;--ok-fond:#E6F4EC;--alerte:#B02E2E;--alerte-fond:#FBE9E9;--attente:#8A5A00;--attente-fond:#FFF4DC;--vert-lien:#1B6B57;--vert-doux:#E3F1EC}}
+
+/* Verrou par code PIN */
+#verrou{position:fixed;inset:0;z-index:90;background:var(--fond);overflow:auto;display:flex;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) var(--marge) calc(24px + env(safe-area-inset-bottom,0px))}
+.verrou-boite{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin:auto 0}
+.verrou-logo .logo{width:64px;height:64px;border-radius:16px;border:0}
+.verrou-boite h1{font-size:var(--titre);font-weight:800}
+.verrou-sous{min-height:24px;color:var(--texte-2);font-weight:700}
+.points{display:flex;gap:16px;margin:4px 0 8px}
+.points i{width:18px;height:18px;border-radius:50%;border:2px solid var(--vert-lien)}
+.points i.plein{background:var(--vert-lien)}
+.pave{display:grid;grid-template-columns:repeat(3,72px);gap:12px 20px;justify-content:center;margin-bottom:8px}
+.pave button{width:72px;height:72px;border-radius:50%;border:0;background:var(--carte);box-shadow:var(--ombre);font-size:26px;font-weight:800;color:var(--texte);display:flex;align-items:center;justify-content:center}
+.pave button:active{background:var(--vert-doux)}
+.pave .sans{visibility:hidden}
+.texte-lien{background:none;border:0;color:var(--vert-lien);font-weight:800;min-height:var(--zone-tactile)}
+.secours{font-size:30px;font-weight:800;letter-spacing:.12em;background:var(--vert-doux);color:var(--vert-lien);padding:16px 20px;border-radius:var(--rayon-carte);user-select:all}
+.indice{font-weight:700;background:var(--attente-fond);color:var(--attente);padding:8px 12px;border-radius:var(--rayon-pastille)}

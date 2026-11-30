@@ -15,3 +15,6 @@ Vérifier sur GitHub que les fichiers sont à la **racine** du dépôt (pas dans
 
 ## À chaque mise à jour
 Changer le numéro de version à 3 endroits : `VERSION` dans `js/app.js`, `V` dans `sw.js`, et les `?v=` dans `index.html`. Le numéro s'affiche au démarrage et dans Plus > Réglages.
+
+## Code PIN
+Plus > Réglages > Sécurité. Le code (haché) est gardé dans le téléphone ; les données ne sont pas chiffrées.
