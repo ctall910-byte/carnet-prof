@@ -1,5 +1,5 @@
 /* Cahier de texte : liste des leçons d'une classe, et saisie d'une leçon (sans barre du bas). */
-const PHRASES=['Rappel du cours précédent','Cours magistral','Exercices d’application','Correction des exercices','Devoir à faire à la maison','Interrogation écrite'];
+const PHRASES=['Rappel du cours précédent','Cours magistral','Exercices d’application','Correction des exercices','Devoir à faire à la maison','Devoir sur table','Interrogation écrite'];
 
 function eCahier(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
 const l=(c.cahier||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));

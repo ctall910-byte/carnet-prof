@@ -1,5 +1,6 @@
 /* Finances : taux horaire par établissement, heures, paiements reçus, Dû, Impayé, relevé. */
 let moisFin=null;
+const nombre=n=>fcfa(n).replace('\u00a0FCFA','');
 const mfin=()=>moisFin||(moisFin=cle().slice(0,7));
 const chFin=d=>{moisFin=decaler(mfin(),d);render()};
 const hk=(m,e)=>m+'|'+e;
@@ -17,7 +18,7 @@ return`<div class="carte pile"><div class="ligne"><span class="titre-carte">${es
 ${c.t?`<p class="secondaire-texte">Taux horaire : ${fcfa(c.t)} · ${fh(c.h)} h faites (dont ${fh(c.auto)} h de cours notés) · ${fh(c.s)} h supplémentaires</p><div class="ligne"><span>Dû</span><b>${fcfa(c.du)}</b></div><div class="ligne"><span>Reçu</span><b>${fcfa(c.recu)}</b></div>`:`<p class="secondaire-texte">Renseignez d’abord le taux horaire.</p><button class="btn" onclick="editEtab('${e.id}')">Modifier l’établissement</button>`}
 ${c.t?`<div class="grille2"><button class="btn" onclick="saisirHeures('${e.id}')">Saisir les heures</button><button class="btn" onclick="notePaiement('${e.id}')">Noter un paiement</button></div><button class="btn principal" onclick="go('releve','${e.id}')">Générer le relevé</button>`:''}</div>`}).join('');
 return entete('Finances',{bas:navMois(m,'chFin')})
-+`<main class="contenu">${S.etabs.length?`<div class="stat ok"><span>✓ Reçu</span><b>${fcfa(t.recu)}</b></div><div class="stat du"><span>Dû</span><b>${fcfa(t.du)}</b></div><div class="stat imp"><span>✗ Impayé (mois précédents)</span><b>${fcfa(t.imp)}</b></div>${cartes}`:vide('argent','Ajoutez d’abord un établissement avec son taux horaire.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button>')}</main>`}
++`<main class="contenu">${S.etabs.length?`<div class="stats"><div class="stat ok"><span>✓ Reçu</span><b>${nombre(t.recu)}</b><small>FCFA</small></div><div class="stat du"><span>Dû</span><b>${nombre(t.du)}</b><small>FCFA</small></div><div class="stat imp"><span>✗ Impayé</span><b>${nombre(t.imp)}</b><small>FCFA</small></div></div><p class="secondaire-texte">Reçu et Dû : mois affiché. Impayé : mois précédents.</p>${cartes}`:vide('argent','Ajoutez d’abord un établissement avec son taux horaire.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button>')}</main>`}
 
 function saisirHeures(id){const m=mfin(),v=S.heures[hk(m,id)]||{h:'',s:''};
 form('Heures '+deMois(m),[['h','Autres heures faites (en plus des cours notés)','inputmode=decimal'],['s','Heures supplémentaires','inputmode=decimal']],v,o=>{S.heures[hk(m,id)]={h:num(o.h),s:num(o.s)};save();render()})}

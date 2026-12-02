@@ -1,6 +1,11 @@
 /* Calendrier pédagogique : devoirs, compositions, réunions, congés. */
 let moisCal=null,jourCal=null;
-const TYPES=['Devoir','Composition','Réunion','Congé','Autre'];
+const TYPES=['Devoir','Devoir sur table','Composition','Réunion','Congé','Autre'];
+const STATUTS={fait:['✓ Fait','ok'],nonfait:['✗ Non fait','alerte']};
+/* Carte d'un événement : tap sur le titre = modifier ; « Fait » / « Non fait » pour les événements d'aujourd'hui ou passés. */
+function carteEvt(e){const c=cl(e.classeId),s=STATUTS[e.statut],passe=e.date<=cle();
+  return`<div class="carte pile"><button class="carte-lien" onclick="editEvt('${e.id}')"><span class="ligne"><span class="heure">${esc(dateCourte(e.date))}</span>${pastille(e.type,'compo')}</span><span class="titre-carte">${esc(e.titre)}</span>${c?`<span class="secondaire-texte">${esc(c.nom)}</span>`:''}${e.note?`<span class="secondaire-texte">${esc(e.note)}</span>`:''}</button>${s?`<div>${pastille(s[0],s[1])}</div>`:''}${passe?`<div class="grille2"><button class="btn" aria-pressed="${e.statut=='fait'}" onclick="statutEvt('${e.id}','fait')">✓ Fait</button><button class="btn" aria-pressed="${e.statut=='nonfait'}" onclick="statutEvt('${e.id}','nonfait')">✗ Non fait</button></div>`:''}</div>`}
+function statutEvt(id,s){const e=S.evenements.find(x=>x.id==id);if(!e)return;e.statut=e.statut==s?'':s;save();render()}
 const chMois=d=>{moisCal=decaler(moisCal||cle().slice(0,7),d);jourCal=null;render()};
 
 const coursCarte=(k,j)=>{const f=estFait(k,j),a=(k.appels||{})[j];
@@ -15,9 +20,9 @@ const cours=jourCal?coursLe(new Date(...jourCal.split('-').map((x,i)=>i==1?x-1:+
 const coursHtml=jourCal?`<h2 class="section">Cours · ${esc(dateCourte(jourCal))}</h2>${cours.length?cours.map(k=>coursCarte(k,jourCal)).join(''):'<p class="secondaire-texte">Aucun cours ce jour-là. Les cours viennent des jours renseignés dans chaque classe.</p>'}${l.length?'<h2 class="section">Événements</h2>':''}`:'';
 return entete('Calendrier',{bas:navMois(m,'chMois')})
 +`<main class="contenu"><div class="carte"><div class="grille-cal">${['L','M','M','J','V','S','D'].map(x=>`<span class="sem">${x}</span>`).join('')}${cases.join('')}</div></div>
-${coursHtml}${l.length?l.map(e=>{const c=cl(e.classeId);return`<button class="carte carte-lien" onclick="editEvt('${e.id}')"><span class="ligne"><span class="heure">${esc(dateCourte(e.date))}</span>${pastille(e.type,'compo')}</span><span class="titre-carte">${esc(e.titre)}</span>${c?`<span class="secondaire-texte">${esc(c.nom)}</span>`:''}</button>`}).join(''):(jourCal?'':vide('calendrier','Aucun événement ce mois-ci.'))}</main>
+${coursHtml}${l.length?l.map(carteEvt).join(''):(jourCal?'':vide('calendrier','Aucun événement ce mois-ci.'))}</main>
 <button class="flottant" onclick="editEvt()">${ic('plus',20)} Événement</button>`}
 
 function editEvt(id){const v=id?S.evenements.find(e=>e.id==id):null;
-form(v?'Modifier l’événement':'Ajouter un événement',[['date','Date','type=date required'],['titre','Titre (ex. Devoir 2, Composition)','required'],['type','Type','',TYPES],['classeId','Classe','',[['','Toutes les classes'],...S.classes.map(c=>[c.id,c.nom])]]],v||{date:jourCal||cle()},o=>{if(v)Object.assign(v,o);else S.evenements.push({id:uid(),...o});moisCal=o.date.slice(0,7);save();render()},
+form(v?'Modifier l’événement':'Ajouter un événement',[['date','Date','type=date required'],['titre','Titre (ex. Devoir 2, Composition)','required'],['type','Type','',TYPES],['classeId','Classe','',[['','Toutes les classes'],...S.classes.map(c=>[c.id,c.nom])]],['statut','Statut','',[['','À faire'],['fait','Fait'],['nonfait','Non fait']]],['note','Remarque (facultatif)']],v||{date:jourCal||cle()},o=>{if(v)Object.assign(v,o);else S.evenements.push({id:uid(),...o});moisCal=o.date.slice(0,7);save();render()},
 v?()=>annulable('Événement supprimé',()=>{S.evenements=S.evenements.filter(e=>e.id!=id)}):null)}

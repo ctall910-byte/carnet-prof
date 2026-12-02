@@ -129,3 +129,18 @@ body.saisie .message{bottom:calc(var(--haut-bouton) + 3*var(--marge) + env(safe-
 .indice{font-weight:700;background:var(--attente-fond);color:var(--attente);padding:8px 12px;border-radius:var(--rayon-pastille)}
 .tel{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--texte-2)}
 .ligne-bouton{width:100%;background:none;border:0;text-align:left;min-height:var(--zone-tactile);padding:0;color:inherit}
+
+/* Finances en 3 colonnes, outils de classe en tuiles, export */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats .stat{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:12px 10px;font-size:14px;min-width:0}
+.stats .stat b{font-size:clamp(14px,4.6vw,18px);text-align:left;white-space:nowrap}
+.stats .stat small{font-size:13px;font-weight:700;opacity:.85}
+.outils{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tuile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:8px 4px;border:2px solid var(--vert-lien);border-radius:var(--rayon-bouton);background:none;color:var(--vert-lien);font-weight:700;font-size:14px;line-height:1.2;text-align:center;cursor:pointer}
+.tuile:active{background:var(--vert-doux)}
+.btn[aria-pressed="true"]{background:var(--vert-doux)}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.case{display:flex;align-items:center;gap:12px;min-height:var(--zone-tactile)}
+.case input{width:24px;height:24px;accent-color:var(--vert);flex:none}
+#impression{display:none}
+@media print{body.imprime-notes>*:not(#impression){display:none!important}body.imprime-notes #impression{display:block}#impression h1{font-size:18pt;margin:0 0 8px}#impression table{border-collapse:collapse;width:100%}#impression th,#impression td{border:1px solid #999;padding:4px 6px;font-size:12pt}#impression th{background:#E3F1EC}#impression td.c{text-align:center}}
