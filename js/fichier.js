@@ -19,7 +19,7 @@ async function choisirFichier(){const r=await Fichier.choisir();
   message(r=='ok'?'Fichier automatique activé ✓':r=='annule'?'Aucun fichier choisi.':'Ce téléphone ne permet pas d’écrire dans ce fichier. Gardez la sauvegarde ci-dessus.');render()}
 async function reactiverFichier(){const r=await Fichier.reactiver();message(r=='ok'?'Fichier automatique réactivé ✓':'Impossible de réactiver. Choisissez le fichier de nouveau.');render()}
 async function arreterFichier(){await Fichier.arreter();message('Fichier automatique arrêté.');render()}
-function carteFichier(){
+function carteFichier(){if(Natif.actif())return carteNatif();
   if(!Fichier.dispo())return'<div class="carte"><h2>Fichier automatique</h2><p class="secondaire-texte">Pas disponible sur ce navigateur. Utilisez la sauvegarde ci-dessus.</p></div>';
   const ok=Fichier.perm()=='ok',hh=Fichier.der()?new Date(Fichier.der()).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
   return`<div class="carte pile"><h2>Fichier automatique</h2>${Fichier.nom()

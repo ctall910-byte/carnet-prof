@@ -9,10 +9,9 @@ function eSauve(){return entete('Sauvegarde et restauration',{retour:['plus','',
 function eExport(){return entete('Exporter les notes',{retour:['plus','','Plus']})
 +`<main class="contenu">${S.classes.length?S.classes.map(c=>`<div class="carte"><div class="ligne"><span class="titre-carte">${esc(c.nom)}</span>${pastille(nb(c.eleves.length,'élève'))}</div><button class="btn" style="margin-top:12px" onclick="go('exportnotes','${c.id}')">Exporter les notes</button></div>`).join(''):vide('classes','Aucune classe à exporter pour l’instant.')}</main>`}
 
-function backup(){const d=new Date().toISOString().slice(0,10),a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='sauvegarde-mes-classes-'+d+'.json';
-document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-S.saved=Date.now();save();render();message('Sauvegarde enregistrée ✓')}
+async function backup(){const blob=new Blob([JSON.stringify(S)],{type:'application/json'});
+  const r=await sauverFichier(blob,'sauvegarde-carnet-prof-'+cle()+'.json','Sauvegardes');if(!r)return;
+  S.saved=Date.now();save();render();if(!Natif.actif())message('Sauvegarde enregistrée ✓')}
 function restore(f){if(!f)return;const r=new FileReader();
 r.onload=e=>{let o;try{o=JSON.parse(String(e.target.result).replace(/^\uFEFF/,''));if(!Array.isArray(o.etabs)||!Array.isArray(o.classes))throw 0}catch(x){message('Ce fichier n’est pas une sauvegarde valide.');return}
 annulable('Sauvegarde restaurée ✓',()=>{S=o})};r.readAsText(f)}

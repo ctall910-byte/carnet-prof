@@ -37,11 +37,11 @@ return`<div class="contact"><div><span class="secondaire-texte">${role}</span><b
 const vide=(i,t,b='')=>`<div class="vide">${ic(i,48)}<p>${t}</p>${b}</div>`;
 
 let tm;
-function message(t,annuler){clearTimeout(tm);const o=document.querySelector('.message');if(o)o.remove();
+function message(t,annuler,etiq){clearTimeout(tm);const o=document.querySelector('.message');if(o)o.remove();
 const m=document.createElement('div');m.className='message';m.setAttribute('role','status');
-m.innerHTML=`<span>${esc(t)}</span>${annuler?'<button>Annuler</button>':''}`;document.body.appendChild(m);
+m.innerHTML=`<span>${esc(t)}</span>${annuler?'<button>'+esc(etiq||'Annuler')+'</button>':''}`;document.body.appendChild(m);
 if(annuler)m.querySelector('button').onclick=()=>{m.remove();annuler()};
-tm=setTimeout(()=>m.remove(),annuler?5000:2500)}
+tm=setTimeout(()=>m.remove(),annuler?7000:Math.max(2500,String(t).length*70))}
 
 /* champs = [nom, libellé, attributs, options] ; options = ['texte'] ou [['valeur','texte']] */
 const champ=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8"></textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;

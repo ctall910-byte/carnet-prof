@@ -1,5 +1,5 @@
 /* Navigation et démarrage. Un écran = un fichier dans js/ecrans/. */
-const VERSION='9.6'; /* À changer à chaque mise à jour : ici, dans sw.js et dans les ?v= de index.html */
+const VERSION='9.7'; /* À changer à chaque mise à jour : ici, dans sw.js et dans les ?v= de index.html */
 const ECR={auj:eAuj,appel:eAppel,appels:eAppels,notesliste:eNotesListe,reglages:eReglages,securite:eSecurite,exportnotes:eExportNotes,maj:eMaj,cahier:eCahier,lecon:eLecon,releve:eReleve,classes:eClasses,classe:eClasse,notes:eNotes,cal:eCal,fin:eFin,plus:ePlus,etabs:eEtabs,sauve:eSauve,export:eExport};
 const ONGLET={auj:'auj',appel:'auj',appels:'classes',notesliste:'classes',reglages:'plus',securite:'plus',exportnotes:'classes',maj:'plus',cahier:'classes',lecon:'classes',releve:'fin',classes:'classes',classe:'classes',cal:'cal',fin:'fin',plus:'plus',etabs:'plus',sauve:'plus',export:'plus'};
 const TABS=[['auj','Aujourd’hui','calendrier'],['classes','Classes','classes'],['cal','Calendrier','horloge'],['fin','Finances','argent'],['plus','Plus','plus3']];

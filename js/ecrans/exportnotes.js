@@ -11,4 +11,4 @@ function coche(id,on){const i=selExp.ids.indexOf(id);if(on&&i<0)selExp.ids.push(
 function exporterNotes(f){const c=cl(V.id),ids=selExp.ids.filter(id=>c.devoirs.some(d=>d.id==id));
   if(c.devoirs.length&&!ids.length){message('Choisissez au moins une note.');return}
   const x=donneesExport(c,ids),nom=nomFichier(c);
-  if(f=='xlsx'){exportXlsx(x,nom);message('Fichier Excel créé ✓')}else if(f=='docx'){exportDocx(x,nom);message('Fichier Word créé ✓')}else exportPdf(x,nom)}
+  if(f=='xlsx')exportXlsx(x,nom);else if(f=='docx')exportDocx(x,nom);else exportPdf(x,nom)}

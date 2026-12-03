@@ -12,7 +12,7 @@ function exportXlsx(x,nom){if(typeof XLSX=='undefined'){message('Export Excel in
   const f=XLSX.utils.aoa_to_sheet([['Établissement',x.etab],['Classe',x.classe],['Exporté le',x.date],[],x.entetes,...x.lignes]);
   f['!cols']=[{wch:14},{wch:32},...x.entetes.slice(2).map(()=>({wch:20}))];
   const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,f,x.classe.replace(/[:\\\/?*\[\]]/g,' ').slice(0,31)||'Classe');
-  XLSX.writeFile(w,nom+'.xlsx')}
+  const o=XLSX.write(w,{type:'array',bookType:'xlsx'});sauverFichier(new Blob([o],{type:'application/octet-stream'}),nom+'.xlsx','Exports')}
 
 /* --- Word : un fichier zip (sans compression) contenant 3 petits fichiers XML --- */
 const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -41,12 +41,7 @@ function exportDocx(x,nom){
     {nom:'[Content_Types].xml',texte:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
     {nom:'_rels/.rels',texte:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
     {nom:'word/document.xml',texte:doc}],'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-  telecharger(blob,nom+'.docx')}
+  sauverFichier(blob,nom+'.docx','Exports')}
 
-/* --- PDF : page d'impression du tableau ; le nom proposé = titre de la page --- */
-function exportPdf(x,nom){const ancien=document.getElementById('impression');if(ancien)ancien.remove();
-  const d=document.createElement('div');d.id='impression';
-  d.innerHTML=`${x.entetes.length>5?'<style>@page{size:landscape}</style>':''}<h1>Notes de la classe</h1><p><b>Établissement :</b> ${esc(x.etab)}<br><b>Classe :</b> ${esc(x.classe)}<br><b>Exporté le :</b> ${esc(x.date)}</p><table><thead><tr>${x.entetes.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.lignes.map(l=>`<tr>${l.map((c,i)=>`<td${i==1?'':' class="c"'}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  document.body.appendChild(d);const t0=document.title;document.title=nom;document.body.classList.add('imprime-notes');
-  const fin=()=>{document.title=t0;document.body.classList.remove('imprime-notes');removeEventListener('afterprint',fin)};
-  addEventListener('afterprint',fin);setTimeout(fin,300000);print()}
+/* --- PDF : fabriqué par js/pdf.js --- */
+function exportPdf(x,nom){sauverFichier(pdfNotes(x).output('blob'),nom+'.pdf','Exports')}
