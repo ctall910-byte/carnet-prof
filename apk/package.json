@@ -1,0 +1,2 @@
+{"name":"carnet-prof-apk","private":true,"version":"1.0.0","description":"Enveloppe Android (Capacitor) de l'appli Carnet du prof",
+"dependencies":{"@capacitor/android":"6.2.1","@capacitor/core":"6.2.1"},"devDependencies":{"@capacitor/cli":"6.2.1"}}
