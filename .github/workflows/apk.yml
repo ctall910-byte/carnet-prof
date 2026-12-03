@@ -1,0 +1,53 @@
+name: Fabriquer l'APK
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version de l'APK (exemple : 1.0.0)"
+        required: true
+        default: "1.0.0"
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - name: Vérifier la clé de signature
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KS_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::error::La clé de signature n'est pas configurée. Ajoutez les 4 secrets : KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Préparer le projet Android
+        run: bash apk/preparer.sh "$VERSION" "${{ github.run_number }}"
+      - name: Accepter les licences Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Construire l'APK
+        working-directory: apk/android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Signer l'APK
+        run: bash apk/signer.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carnet-prof-${{ inputs.version }}
+          path: apk/carnet-prof-${{ inputs.version }}.apk
+      - name: Publier dans « Releases »
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ inputs.version }}
+          name: Carnet du prof ${{ inputs.version }}
+          files: apk/carnet-prof-${{ inputs.version }}.apk
