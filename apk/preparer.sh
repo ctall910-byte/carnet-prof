@@ -13,6 +13,10 @@ npx cap add android
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
 python3 icones.py ../icons/icon-512.png android/app/src/main/res
 rm -rf android/app/src/main/res/mipmap-anydpi-v26
+# Autorisations : installer une mise à jour, notifications à l'heure exacte
+MANIFEST=android/app/src/main/AndroidManifest.xml
+sed -i 's#</manifest>#    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n</manifest>#' "$MANIFEST"
+grep -n "uses-permission" "$MANIFEST"
 sed -i "s/versionCode 1/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$VERSION\"/" android/app/build.gradle
 grep -n "versionCode\|versionName\|applicationId" android/app/build.gradle
 npx cap sync android
