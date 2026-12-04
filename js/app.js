@@ -1,7 +1,7 @@
 /* Navigation et démarrage. Un écran = un fichier dans js/ecrans/. */
-const VERSION='9.7'; /* À changer à chaque mise à jour : ici, dans sw.js et dans les ?v= de index.html */
-const ECR={auj:eAuj,appel:eAppel,appels:eAppels,notesliste:eNotesListe,reglages:eReglages,securite:eSecurite,exportnotes:eExportNotes,maj:eMaj,cahier:eCahier,lecon:eLecon,releve:eReleve,classes:eClasses,classe:eClasse,notes:eNotes,cal:eCal,fin:eFin,plus:ePlus,etabs:eEtabs,sauve:eSauve,export:eExport};
-const ONGLET={auj:'auj',appel:'auj',appels:'classes',notesliste:'classes',reglages:'plus',securite:'plus',exportnotes:'classes',maj:'plus',cahier:'classes',lecon:'classes',releve:'fin',classes:'classes',classe:'classes',cal:'cal',fin:'fin',plus:'plus',etabs:'plus',sauve:'plus',export:'plus'};
+const VERSION='9.8'; /* À changer à chaque mise à jour : ici, dans sw.js et dans les ?v= de index.html */
+const ECR={auj:eAuj,appel:eAppel,appels:eAppels,notesliste:eNotesListe,reglages:eReglages,securite:eSecurite,rappels:eRappels,exportnotes:eExportNotes,maj:eMaj,cahier:eCahier,lecon:eLecon,releve:eReleve,classes:eClasses,classe:eClasse,notes:eNotes,cal:eCal,fin:eFin,plus:ePlus,etabs:eEtabs,sauve:eSauve,export:eExport};
+const ONGLET={auj:'auj',appel:'auj',appels:'classes',notesliste:'classes',reglages:'plus',securite:'plus',rappels:'plus',exportnotes:'classes',maj:'plus',cahier:'classes',lecon:'classes',releve:'fin',classes:'classes',classe:'classes',cal:'cal',fin:'fin',plus:'plus',etabs:'plus',sauve:'plus',export:'plus'};
 const TABS=[['auj','Aujourd’hui','calendrier'],['classes','Classes','classes'],['cal','Calendrier','horloge'],['fin','Finances','argent'],['plus','Plus','plus3']];
 /* Bouton « retour » du téléphone : chaque écran est une page de l'historique. */
 let pile=0;
@@ -19,7 +19,7 @@ const plein=V.n=='notes'||V.n=='appel'||V.n=='lecon'||V.n=='exportnotes';documen
 b.innerHTML=TABS.map(t=>`<button class="onglet"${o==t[0]?' aria-current="page"':''} onclick="go('${t[0]}')"><span class="puce">${ic(t[2])}</span>${t[1]}</button>`).join('')}
 appliqueTheme();pinVerrouille();pousse(garde(),true);
 {const d=document.getElementById('demarrage');if(d){document.getElementById('ver').textContent='Version '+VERSION;document.getElementById('logo-gr').innerHTML=LOGO;setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),260)},900)}}
-Store.load().then(s=>{if(s)S=s;render();Fichier.init().then(()=>{if(V.n=='sauve')render()})});
+Store.load().then(s=>{if(s)S=s;render();Fichier.init().then(()=>{if(V.n=='sauve')render()});Rappels.demarrer();MajApk.auto()});
 /* Mise à jour automatique : on cherche une nouvelle version à chaque ouverture, et on recharge une fois quand elle est prête. */
 if('serviceWorker' in navigator){let rech=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rech)return;rech=true;location.reload()});

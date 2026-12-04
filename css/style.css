@@ -144,3 +144,5 @@ body.saisie .message{bottom:calc(var(--haut-bouton) + 3*var(--marge) + env(safe-
 .case input{width:24px;height:24px;accent-color:var(--vert);flex:none}
 #impression{display:none}
 @media print{body.imprime-notes>*:not(#impression){display:none!important}body.imprime-notes #impression{display:block}#impression h1{font-size:18pt;margin:0 0 8px}#impression table{border-collapse:collapse;width:100%}#impression th,#impression td{border:1px solid #999;padding:4px 6px;font-size:12pt}#impression th{background:#E3F1EC}#impression td.c{text-align:center}}
+.presence.mal{background:var(--attente-fond);color:var(--attente)}
+.presence.just{background:var(--vert-doux);color:var(--vert-lien)}

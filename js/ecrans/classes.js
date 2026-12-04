@@ -12,7 +12,7 @@ return l.length?l.map(carteClasse).join(''):'<p class="secondaire-texte">Aucune 
 
 function eClasses(){const vieux=S.etabs.length&&(!S.saved||Date.now()-S.saved>7*864e5);
 return entete('Classes',{bas:`<label class="recherche">${ic('loupe',20)}<input type="search" placeholder="Rechercher une classe" aria-label="Rechercher une classe" value="${esc(V.q||'')}" oninput="V.q=this.value;document.getElementById('liste').innerHTML=listeClasses()"></label>`})
-+`<main class="contenu">${vieux?`<div class="carte"><div class="ligne"><div>${pastille('Sauvegarde conseillée','attente')}<p class="secondaire-texte">Vos données sont seulement dans ce téléphone.</p></div><button class="btn petit" onclick="go('sauve')">Sauvegarder</button></div></div>`:''}<div id="liste" class="pile">${listeClasses()}</div></main>`
++`<main class="contenu">${bandeauMaj()}${vieux?`<div class="carte"><div class="ligne"><div>${pastille('Sauvegarde conseillée','attente')}<p class="secondaire-texte">Vos données sont seulement dans ce téléphone.</p></div><button class="btn petit" onclick="go('sauve')">Sauvegarder</button></div></div>`:''}<div id="liste" class="pile">${listeClasses()}</div></main>`
 +(S.etabs.length?`<button class="flottant" onclick="editClasse()">${ic('plus',20)} Classe</button>`:'')}
 
 function editClasse(id){const v=id?cl(id):null;

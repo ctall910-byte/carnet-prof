@@ -5,7 +5,7 @@ const nomFichier=c=>[(et(c.etabId)||{}).nom,c.nom,'Notes',cle()].filter(Boolean)
 function donneesExport(c,ids){const ds=c.devoirs.filter(d=>ids.includes(d.id));
   return{etab:(et(c.etabId)||{}).nom||'',classe:c.nom,date:dateLongue(),
     entetes:['N°','Nom et prénom',...ds.map(d=>d.titre+' (/'+d.bareme+')'+(d.type=='Note de compo'?' – compo':''))],
-    lignes:c.eleves.map((x,i)=>[i+1,x.nom,...ds.map(d=>d.notes[x.id]==null?'':d.notes[x.id])])}}
+    lignes:c.eleves.map((x,i)=>[i+1,x.nom,...ds.map(d=>(d.statuts||{})[x.id]?((d.statuts||{})[x.id]=='abs'?'Absent':'Dispensé'):(d.notes[x.id]==null?'':d.notes[x.id]))])}}
 function telecharger(blob,nom){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 function exportXlsx(x,nom){if(typeof XLSX=='undefined'){message('Export Excel indisponible.');return}

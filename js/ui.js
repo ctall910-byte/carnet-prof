@@ -21,6 +21,7 @@ listecoche:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4
 presse:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
 eleveplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
 haut:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+cloche:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
 eleves:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'};
 const ic=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
@@ -52,3 +53,8 @@ fm.querySelector('[data-ann]').onclick=fermer;d.onclick=e=>{if(e.target==d)ferme
 if(sup)fm.querySelector('[data-sup]').onclick=()=>{fermer();sup()};
 fm.onsubmit=e=>{e.preventDefault();const o={};new FormData(fm).forEach((x,k)=>o[k]=String(x).trim());if(ok(o)!==false)fermer()};
 const i=fm.querySelector('input,textarea');if(i)i.focus()}
+
+/* Petite fenêtre de choix : btns = [[texte, action, 'danger'?]] */
+function choix(titre,texte,btns){pousse({m:1});const d=document.createElement('div');d.className='fond-modal';
+  d.innerHTML=`<div class="feuille"><h2>${esc(titre)}</h2><p>${esc(texte)}</p>${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`;
+  document.body.appendChild(d);d.querySelectorAll('button').forEach(x=>x.onclick=()=>{const f=btns[x.dataset.i][1];d.remove();if(history.state&&history.state.m)history.back();f()})}

@@ -1,0 +1,13 @@
+/* Écran « Rappels » (Plus) : choisir les notifications. */
+function rappelSet(k,v){const r=rappelsLire();r[k]=v;try{localStorage.setItem(RAPPELS_K,JSON.stringify(r))}catch(e){}Rappels.appliquer()}
+const rappelsAutoriser=()=>Rappels.autoriser(),rappelsExact=()=>Rappels.exact(),rappelsTest=()=>Rappels.tester();
+function eRappels(){const tete=entete('Rappels',{retour:['plus','','Plus']});
+  if(!Rappels.dispo())return tete+'<main class="contenu"><div class="carte pile"><p>Les rappels (notifications) fonctionnent dans l’application Android (APK). Ils ne sont pas disponibles dans le navigateur.</p></div></main>';
+  Rappels.rafraichir();const p=Rappels.perm(),r=rappelsLire(),ok=p.display=='granted';
+  const moments=[['milieu','Au milieu du cours'],['fin','10 minutes avant la fin'],['debut','30 minutes après le début']];
+  return tete+`<main class="contenu">
+<div class="carte pile"><h2>Autorisation</h2><p>${ok?'✓ Notifications autorisées':'✗ Notifications non autorisées'}</p>${ok?'':'<button class="btn principal" onclick="rappelsAutoriser()">Autoriser les notifications</button>'}${p.exact&&p.exact!='granted'?'<p class="secondaire-texte">Pour que les rappels arrivent à l’heure exacte, autorisez aussi les alarmes précises.</p><button class="btn" onclick="rappelsExact()">Autoriser les alarmes précises</button>':''}</div>
+<div class="carte pile"><label class="case"><input type="checkbox" ${r.matin?'checked':''} onchange="rappelSet('matin',this.checked)"><span><b>Résumé du matin</b> : les cours et les événements du jour</span></label><div class="champs"><label>Heure<input type="time" value="${esc(r.hMatin)}" onchange="rappelSet('hMatin',this.value)"></label></div></div>
+<div class="carte pile"><label class="case"><input type="checkbox" ${r.appel?'checked':''} onchange="rappelSet('appel',this.checked)"><span><b>Appel non fait</b> : un rappel pendant le cours si l’appel n’est pas encore fait</span></label><div class="champs"><label>Moment du rappel<select onchange="rappelSet('moment',this.value)">${moments.map(o=>`<option value="${o[0]}"${r.moment==o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label></div></div>
+<div class="carte pile"><label class="case"><input type="checkbox" ${r.veille?'checked':''} onchange="rappelSet('veille',this.checked)"><span><b>Veille d’un devoir ou d’une composition</b></span></label><div class="champs"><label>Heure du rappel<input type="time" value="${esc(r.hVeille)}" onchange="rappelSet('hVeille',this.value)"></label></div></div>
+<button class="btn" onclick="rappelsTest()">Envoyer une notification de test</button><p class="secondaire-texte">${esc(Rappels.etat())}</p></main>`}
