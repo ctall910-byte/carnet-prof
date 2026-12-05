@@ -16,7 +16,10 @@ return entete('Classes',{bas:`<label class="recherche">${ic('loupe',20)}<input t
 +(S.etabs.length?`<button class="flottant" onclick="editClasse()">${ic('plus',20)} Classe</button>`:'')}
 
 function editClasse(id){const v=id?cl(id):null;
-form(v?'Modifier la classe':'Ajouter une classe',[['etabId','Établissement','',S.etabs.map(e=>[e.id,e.nom])],['nom','Nom de la classe (ex. 10e Commune)','required'],['jours','Jour(s) de cours (ex. lundi, jeudi)'],['heures','Heure(s) (ex. 8h–10h)'],['resp','Responsable de la classe'],['respTel','Téléphone du responsable','type=tel'],['duree','Durée d’un cours en heures (facultatif, sinon lue dans l’heure)','inputmode=decimal']],v,o=>{if(v)Object.assign(v,o);else S.classes.push({id:uid(),eleves:[],devoirs:[],...o});save();render()})}
+  form(v?'Modifier la classe':'Ajouter une classe',[['etabId','Établissement','',S.etabs.map(e=>[e.id,e.nom])],['nom','Nom de la classe (ex. 10e Commune)','required'],['jours','','jours'],['heures','','heures'],['resp','Responsable de la classe'],['respTel','Téléphone du responsable','type=tel'],['duree','Durée d’un cours en heures (facultatif, sinon calculée avec les heures)','inputmode=decimal']],v,o=>{
+    const h1=o.h1||'',h2=o.h2||'';if(h1&&h2&&h2<=h1){message('L’heure de fin doit être après le début.');return false}
+    const r={etabId:o.etabId,nom:o.nom,jours:joursTexte(o),heures:heureTexte(h1,h2),resp:o.resp,respTel:o.respTel,duree:o.duree};
+    if(v)Object.assign(v,r);else S.classes.push({id:uid(),eleves:[],devoirs:[],creeLe:Date.now(),...r});save();render()})}
 
 function eClasse(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
 const e=et(c.etabId)||{};

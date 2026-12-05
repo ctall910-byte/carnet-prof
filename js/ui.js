@@ -22,6 +22,9 @@ presse:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2
 eleveplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
 haut:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
 cloche:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+aide:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+archive:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+etoile:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
 eleves:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'};
 const ic=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
@@ -45,7 +48,7 @@ if(annuler)m.querySelector('button').onclick=()=>{m.remove();annuler()};
 tm=setTimeout(()=>m.remove(),annuler?7000:Math.max(2500,String(t).length*70))}
 
 /* champs = [nom, libellé, attributs, options] ; options = ['texte'] ou [['valeur','texte']] */
-const champ=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8"></textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;
+const champBase=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8"></textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;
 function form(t,f,v,ok,sup){const d=document.createElement('div');d.className='fond-modal';
 d.innerHTML=`<form class="feuille"><h2>${t}</h2>${f.map(x=>champ(x,v)).join('')}<button class="btn principal">Enregistrer</button>${sup?'<button type="button" class="btn danger" data-sup>Supprimer</button>':''}<button type="button" class="btn" data-ann>Annuler</button></form>`;
 pousse({m:1});document.body.appendChild(d);const fm=d.firstChild,fermer=()=>{d.remove();if(history.state&&history.state.m)history.back()};
@@ -58,3 +61,12 @@ const i=fm.querySelector('input,textarea');if(i)i.focus()}
 function choix(titre,texte,btns){pousse({m:1});const d=document.createElement('div');d.className='fond-modal';
   d.innerHTML=`<div class="feuille"><h2>${esc(titre)}</h2><p>${esc(texte)}</p>${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`;
   document.body.appendChild(d);d.querySelectorAll('button').forEach(x=>x.onclick=()=>{const f=btns[x.dataset.i][1];d.remove();if(history.state&&history.state.m)history.back();f()})}
+
+/* Champs spéciaux d'une classe : jours (cases à cocher) et heures (début, fin). */
+const JOURS_UI=[['lun','lundi','Lun'],['mar','mardi','Mar'],['mer','mercredi','Mer'],['jeu','jeudi','Jeu'],['ven','vendredi','Ven'],['sam','samedi','Sam'],['dim','dimanche','Dim']];
+const champJours=v=>{const sel=joursDe(v&&v.jours||'');return`<fieldset class="jours"><legend>Jours de cours</legend><div class="jours-choix">${JOURS_UI.map(j=>`<label class="jc"><input type="checkbox" name="j_${j[0]}"${sel.includes(j[0])?' checked':''}><span>${j[2]}</span></label>`).join('')}</div></fieldset>`};
+function parseHeures(h){const m=[...String(h||'').matchAll(/(\d{1,2})\s*h\s*(\d{2})?/gi)],f=x=>String(x[1]).padStart(2,'0')+':'+(x[2]||'00');return{d:m[0]?f(m[0]):'',f:m[1]?f(m[1]):''}}
+const champHeures=v=>{const p=parseHeures(v&&v.heures);return`<div class="deux"><label>Début du cours<input type="time" name="h1" value="${p.d}"></label><label>Fin du cours<input type="time" name="h2" value="${p.f}"></label></div>`};
+const champ=(f,v)=>f[2]=='jours'?champJours(v):f[2]=='heures'?champHeures(v):champBase(f,v);
+const joursTexte=o=>JOURS_UI.filter(j=>o['j_'+j[0]]).map(j=>j[1]).join(', ');
+const heureTexte=(a,b)=>{const f=t=>{const m=String(t).match(/(\d{1,2}):(\d{2})/);return m?(+m[1])+'h'+(m[2]=='00'?'':m[2]):''};const x=f(a),y=f(b);return x&&y?x+'–'+y:x};

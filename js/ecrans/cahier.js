@@ -4,7 +4,7 @@ const PHRASES=['Rappel du cours précédent','Cours magistral','Exercices d’ap
 function eCahier(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
 const l=(c.cahier||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 return entete('Cahier de texte',{retour:['classe',c.id,c.nom],sous:esc(c.nom)})
-+`<main class="contenu">${l.length?l.map(x=>`<button class="carte carte-lien" onclick="go('lecon','${c.id}','${x.id}')"><span class="heure">${esc(dateCourte(x.date))}</span><span class="titre-carte">${esc(x.titre)}</span><span class="secondaire-texte">${esc((x.contenu||'').slice(0,90))}</span></button>`).join(''):vide('classes','Aucune leçon notée pour l’instant.')}</main><button class="flottant" onclick="go('lecon','${c.id}')">${ic('plus',20)} Leçon</button>`}
++`<main class="contenu">${l.length?l.map(x=>`<button class="carte carte-lien" onclick="go('lecon','${c.id}','${x.id}')"><span class="heure">${esc(dateCourte(x.date))}</span><span class="titre-carte">${esc(x.titre)}</span><span class="secondaire-texte">${esc((x.contenu||'').slice(0,90))}</span></button>`).join(''):vide('classes','Aucune leçon notée pour l’instant.')}${l.length?`<button class="btn" onclick="go('cahierpdf','${c.id}')">Exporter en PDF</button>`:''}</main><button class="flottant" onclick="go('lecon','${c.id}')">${ic('plus',20)} Leçon</button>`}
 
 function eLecon(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
 const x=(c.cahier||[]).find(y=>y.id==V.d)||{date:cle(),titre:'',contenu:''};

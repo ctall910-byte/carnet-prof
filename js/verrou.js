@@ -24,7 +24,7 @@ function pinEcran(){let d=document.getElementById('verrou');if(!d){d=document.cr
 function clavier(o,err){PIN={c:'',o};pinEcran();pinDessine(err)}
 function pinPanneau(html){PIN={c:'',o:null};pinEcran().innerHTML=`<div class="verrou-boite">${html}</div>`}
 function pinDessine(err){const o=PIN.o,c=PIN.c,p=pinLu(),ind=o.principal&&p&&p.indice&&(pinEssais().t||0)>=3;
-  document.getElementById('verrou').innerHTML=`<div class="verrou-boite"><div class="verrou-logo">${LOGO}</div><h1>${esc(o.titre)}</h1><p class="verrou-sous${err?' err':''}" role="status">${err?'✗ '+esc(err):esc(o.sous||'')}</p>${ind?`<p class="indice">Indice : ${esc(p.indice)}</p>`:''}<div class="points" aria-label="${c.length} chiffres saisis">${[0,1,2,3].map(i=>`<i class="${i<c.length?'plein':''}"></i>`).join('')}</div><div class="pave">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="pinTouche('${n}')">${n}</button>`).join('')}<button class="sans" disabled aria-hidden="true"></button><button type="button" onclick="pinTouche('0')">0</button><button type="button" aria-label="Effacer le dernier chiffre" onclick="pinTouche('<')">${ic('gauche')}</button></div>${o.annuler?`<button type="button" class="btn" onclick="${o.annuler=='verrou'?'pinVerrouille()':'pinFerme()'}">Annuler</button>`:''}${o.oublie?'<button type="button" class="texte-lien" onclick="pinOublie()">Code oublié ?</button>':''}</div>`}
+  document.getElementById('verrou').innerHTML=`<div class="verrou-boite"><div class="verrou-logo">${LOGO}</div><h1>${esc(o.titre)}</h1><p class="verrou-sous${err?' err':''}" role="status">${err?'✗ '+esc(err):esc(o.sous||'')}</p>${ind?`<p class="indice">Indice : ${esc(p.indice)}</p>`:''}<div class="points" aria-label="${c.length} chiffres saisis">${[0,1,2,3].map(i=>`<i class="${i<c.length?'plein':''}"></i>`).join('')}</div><div class="pave">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="pinTouche('${n}')">${n}</button>`).join('')}<button class="sans" disabled aria-hidden="true"></button><button type="button" onclick="pinTouche('0')">0</button><button type="button" aria-label="Effacer le dernier chiffre" onclick="pinTouche('<')">${ic('gauche')}</button></div>${o.annuler?`<button type="button" class="btn" onclick="${o.annuler=='verrou'?'pinVerrouille()':'pinFerme()'}">Annuler</button>`:''}${o.principal&&bioActive()?'<button type="button" class="btn" onclick="bioEssayer()">Utiliser l’empreinte digitale</button>':''}${o.oublie?'<button type="button" class="texte-lien" onclick="pinOublie()">Code oublié ?</button>':''}</div>`}
 async function pinTouche(k){const o=PIN.o;if(!o||PIN.occupe)return;
   if(k=='<')PIN.c=PIN.c.slice(0,-1);else if(PIN.c.length<4)PIN.c+=k;
   if(PIN.c.length<4){pinDessine();return}
@@ -32,7 +32,8 @@ async function pinTouche(k){const o=PIN.o;if(!o||PIN.occupe)return;
   if(r&&r.erreur){PIN.c='';pinDessine(r.erreur);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
   else if(r&&r.ok)pinFerme()}
 function pinFerme(){const d=document.getElementById('verrou');if(d)d.remove();PIN={c:'',o:null};NP=null}
-function pinVerrouille(){if(!pinLu())return;clavier({titre:'Carnet du prof',sous:'Entrez votre code',oublie:true,principal:true,verifie:pinVerifie})}
+function pinVerrouille(){if(!pinLu())return;clavier({titre:'Carnet du prof',sous:'Entrez votre code',oublie:true,principal:true,verifie:pinVerifie});setTimeout(bioEssayer,400)}
+async function bioEssayer(){if(!bioActive())return;const o=PIN.o;if(!o||!o.principal)return;if(await Natif.bio.verifier()&&PIN.o===o){localStorage.removeItem(PIN_F);pinFerme()}}
 
 /* Création d'un code : code, confirmation, indice, code de secours. Rien n'est enregistré avant la dernière étape. */
 function creerPin(err,depuisOubli){const an=depuisOubli?'verrou':true;

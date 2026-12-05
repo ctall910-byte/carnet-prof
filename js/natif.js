@@ -14,7 +14,11 @@ const Natif=(()=>{
         const r=await FS().writeFile(o);return{uri:r.uri,dir,lieu:LIEUX[dir]+'/'+dossier}}catch(e){derniere=e}}
     throw derniere||new Error('écriture impossible')}
   const vide=()=>!S.etabs.length&&!S.classes.length;
+  const NB=()=>window.Capacitor.Plugins.NativeBiometric;
   return{actif,
+    bio:{async dispo(){try{return!!(await NB().isAvailable()).isAvailable}catch(e){return false}},
+      async verifier(){try{await NB().verifyIdentity({reason:'Ouvrir Carnet du prof',title:'Carnet du prof',subtitle:'Posez votre doigt sur le capteur',useFallback:false,maxAttempts:3});return true}catch(e){return false}}},
+    async partagerTexte(uri,titre,texte){try{await SH().share({title:titre,text:texte,url:uri,dialogTitle:'Envoyer le fichier'})}catch(e){}},
     async enregistrer(dossier,nom,blob){return await ecrireDans(dossier,nom,await b64(blob))},
     async partager(uri,titre){try{await SH().share({title:titre,url:uri,dialogTitle:'Partager le fichier'})}catch(e){}},
     etat:()=>({derniere:der,lieu:lieuAuto,erreur}),
@@ -31,3 +35,10 @@ async function sauverFichier(blob,nom,dossier){
   if(Natif.actif()){try{const r=await Natif.enregistrer(dossier,nom,blob);message('Enregistré : '+r.lieu+'/'+nom,()=>Natif.partager(r.uri,nom),'Partager');return r}
     catch(e){message('Enregistrement impossible ('+String(e&&e.message||e)+')');return null}}
   telecharger(blob,nom);return{}}
+
+const bioActive=()=>Natif.actif()&&(()=>{try{return localStorage.getItem('carnet_bio')=='1'}catch(e){return false}})();
+/* Partage un fichier avec un message : feuille de partage d'Android (WhatsApp...) ou, dans un navigateur, partage de fichier ou lien WhatsApp avec le message. */
+async function partagerFichier(blob,nom,dossier,texte,telDest){
+  if(Natif.actif()){try{const r=await Natif.enregistrer(dossier,nom,blob);await Natif.partagerTexte(r.uri,nom,texte)}catch(e){message('Envoi impossible ('+String(e&&e.message||e)+')')}return}
+  try{const f=new File([blob],nom,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:texte,title:nom});return}}catch(e){if(e&&e.name=='AbortError')return}
+  telecharger(blob,nom);window.open('https://wa.me/'+(tel(telDest)||'')+'?text='+encodeURIComponent(texte),'_blank')}

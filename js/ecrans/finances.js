@@ -42,10 +42,16 @@ return entete('Relevé',{retour:['fin','','Finances'],sous:esc(e.nom)+' · '+moi
 ${L('Heures faites ('+fh(c.h)+' h × '+fcfa(c.t)+')',fcfa(c.h*c.t))}${L('Heures supplémentaires ('+fh(c.s)+' h × '+fcfa(c.ts)+')',fcfa(c.s*c.ts))}${L('Total dû',fcfa(c.du))}
 ${detailCours(e,m)}<h2>Paiements reçus</h2>${ps.length?ps.map(p=>`<button class="ligne ligne-bouton" aria-label="Modifier ce paiement" onclick="editPaiement('${p.id}')"><span>${esc(dateCourte(p.date))}</span><span><b>${fcfa(p.montant)}</b> ${ic('crayon',16)}</span></button>`).join(''):'<p class="secondaire-texte">Aucun paiement noté.</p>'}
 ${L('Total reçu',fcfa(c.recu))}${L(c.reste>0?'✗ Reste à payer':'✓ À jour',fcfa(Math.max(0,c.reste)))}</div>
-<button class="btn principal noprint" onclick="imprimerReleve()">Enregistrer en PDF</button></main>`}
+<button class="btn principal noprint" onclick="imprimerReleve()">Enregistrer en PDF</button><button class="btn noprint" onclick="envoyerReleve()">Envoyer par WhatsApp</button></main>`}
 
 /* Les cours faits dans le mois pour un établissement (venus du bouton « Cours fait », de l'appel ou du cahier de texte). */
 function coursDuMois(e,m){const l=[];S.classes.filter(c=>c.etabId==e.id).forEach(c=>Object.keys(c.faits||{}).filter(d=>d.startsWith(m)).forEach(d=>l.push({date:d,classe:c.nom,h:c.faits[d]||0})));
   return l.sort((a,b)=>a.date.localeCompare(b.date)||a.classe.localeCompare(b.classe))}
 function detailCours(e,m){const l=coursDuMois(e,m),man=(S.heures[hk(m,e.id)]||{}).h||0;if(!l.length&&!man)return'';
   return'<h2>Cours faits ('+l.length+')</h2>'+l.map(k=>`<div class="ligne"><span>${esc(dateCourte(k.date))} · ${esc(k.classe)}</span><b>${k.h?fh(k.h)+' h':'—'}</b></div>`).join('')+(man?`<div class="ligne"><span>Heures ajoutées à la main</span><b>${fh(man)} h</b></div>`:'')}
+
+/* Relevé par WhatsApp : le PDF et un message déjà écrit sont prêts à partager. */
+async function envoyerReleve(){const e=et(V.id);if(!e)return;const m=mfin(),c=calc(e,m),ps=S.paiements.filter(p=>p.etabId==e.id&&p.mois==m);
+  const nom=(e.nom+' - Relevé de paiement du mois '+deMois(m)).replace(/[\\\/:*?"<>|]+/g,' ');
+  const texte='Bonjour'+(e.proviseur?' '+e.proviseur:'')+',\nVoici mon relevé de paiement du mois '+deMois(m)+' ('+e.nom+') :\n- Heures faites : '+fh(c.h)+' h\n- Heures supplémentaires : '+fh(c.s)+' h\n- Total dû : '+fcfa(c.du)+'\n- Reçu : '+fcfa(c.recu)+'\n- Reste à payer : '+fcfa(Math.max(0,c.reste))+'\nCordialement.';
+  await partagerFichier(pdfReleve(e,m,c,ps,coursDuMois(e,m),(S.heures[hk(m,e.id)]||{}).h||0).output('blob'),nom+'.pdf','Relevés',texte,e.provTel)}
