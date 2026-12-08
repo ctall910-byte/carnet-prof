@@ -1,1 +1,1 @@
-{"appId":"ml.carnetprof.app","appName":"Carnet du prof","webDir":"www","server":{"androidScheme":"https"},"android":{"allowMixedContent":false}}
+{"appId": "ml.carnetprof.app", "appName": "TeachNote", "webDir": "www", "server": {"androidScheme": "https"}, "android": {"allowMixedContent": false}}
