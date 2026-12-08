@@ -43,11 +43,11 @@ jobs:
         run: bash apk/signer.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: carnet-prof-${{ inputs.version }}
-          path: apk/carnet-prof-${{ inputs.version }}.apk
+          name: teachnote-${{ inputs.version }}
+          path: apk/teachnote-${{ inputs.version }}.apk
       - name: Publier dans « Releases »
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ inputs.version }}
-          name: Carnet du prof ${{ inputs.version }}
-          files: apk/carnet-prof-${{ inputs.version }}.apk
+          name: TeachNote ${{ inputs.version }}
+          files: apk/teachnote-${{ inputs.version }}.apk
