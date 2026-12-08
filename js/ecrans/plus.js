@@ -10,7 +10,7 @@ function eExport(){return entete('Exporter les notes',{retour:['plus','','Plus']
 +`<main class="contenu">${S.classes.length?S.classes.map(c=>`<div class="carte"><div class="ligne"><span class="titre-carte">${esc(c.nom)}</span>${pastille(nb(c.eleves.length,'élève'))}</div><button class="btn" style="margin-top:12px" onclick="go('exportnotes','${c.id}')">Exporter les notes</button></div>`).join(''):vide('classes','Aucune classe à exporter pour l’instant.')}</main>`}
 
 async function backup(){const blob=new Blob([JSON.stringify(S)],{type:'application/json'});
-  const r=await sauverFichier(blob,'sauvegarde-carnet-prof-'+cle()+'.json','Sauvegardes');if(!r)return;
+  const r=await sauverFichier(blob,'teachnote-sauvegarde-'+cle()+'.json','Sauvegardes');if(!r)return;
   S.saved=Date.now();save();render();if(!Natif.actif())message('Sauvegarde enregistrée ✓')}
 function restore(f){if(!f)return;const r=new FileReader();
 r.onload=e=>{let o;try{o=JSON.parse(String(e.target.result).replace(/^\uFEFF/,''));if(!Array.isArray(o.etabs)||!Array.isArray(o.classes))throw 0}catch(x){message('Ce fichier n’est pas une sauvegarde valide.');return}

@@ -9,7 +9,7 @@ const Fichier=(()=>{
     try{const w=await h.createWritable();await w.write(JSON.stringify(S));await w.close();der=Date.now();return true}catch(e){perm='demande'}}
   return{dispo,nom:()=>h?h.name:'',perm:()=>perm,der:()=>der,
     async init(){if(!dispo())return;try{h=(await Store.lire('fichier'))||null}catch(e){h=null}await verifier(false)},
-    async choisir(){let x;try{x=await window.showSaveFilePicker({suggestedName:'carnet-prof-sauvegarde.json',types:[{description:'Sauvegarde',accept:{'application/json':['.json']}}]})}catch(e){return e&&e.name=='AbortError'?'annule':'erreur'}
+    async choisir(){let x;try{x=await window.showSaveFilePicker({suggestedName:'teachnote-sauvegarde.json',types:[{description:'Sauvegarde',accept:{'application/json':['.json']}}]})}catch(e){return e&&e.name=='AbortError'?'annule':'erreur'}
       h=x;try{await Store.ecrire('fichier',x)}catch(e){}await verifier(true);return await ecrire()?'ok':'erreur'},
     async reactiver(){await verifier(true);return await ecrire()?'ok':'erreur'},
     async arreter(){h=null;perm='aucun';try{await Store.ecrire('fichier',null)}catch(e){}},

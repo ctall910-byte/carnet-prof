@@ -32,7 +32,7 @@ async function pinTouche(k){const o=PIN.o;if(!o||PIN.occupe)return;
   if(r&&r.erreur){PIN.c='';pinDessine(r.erreur);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
   else if(r&&r.ok)pinFerme()}
 function pinFerme(){const d=document.getElementById('verrou');if(d)d.remove();PIN={c:'',o:null};NP=null}
-function pinVerrouille(){if(!pinLu())return;clavier({titre:'Carnet du prof',sous:'Entrez votre code',oublie:true,principal:true,verifie:pinVerifie});setTimeout(bioEssayer,400)}
+function pinVerrouille(){if(!pinLu())return;clavier({titre:'TeachNote',sous:'Entrez votre code',oublie:true,principal:true,verifie:pinVerifie});setTimeout(bioEssayer,400)}
 async function bioEssayer(){if(!bioActive())return;const o=PIN.o;if(!o||!o.principal)return;if(await Natif.bio.verifier()&&PIN.o===o){localStorage.removeItem(PIN_F);pinFerme()}}
 
 /* Création d'un code : code, confirmation, indice, code de secours. Rien n'est enregistré avant la dernière étape. */

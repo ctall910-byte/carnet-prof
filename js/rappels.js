@@ -19,7 +19,7 @@ const Rappels=(()=>{
       const cours=S.classes.filter(c=>joursDe(c.jours).includes(jour)).sort((a,b)=>debut(a.heures)-debut(b.heures));
       const evs=S.evenements.filter(e=>e.date==k&&e.statut!='fait');
       if(r.matin&&(cours.length||evs.length)){const at=dateAt(k,minutes(r.hMatin)==null?390:minutes(r.hMatin));
-        const lignes=[...cours.map(c=>(c.heures?c.heures+' · ':'')+c.nom+etabDe(c)),...evs.map(e=>e.type+' : '+e.titre+(cl(e.classeId)?' ('+cl(e.classeId).nom+')':''))];
+        const lignes=[...cours.map(c=>(c.heures?c.heures+' · ':'')+c.nom+etabDe(c)),...evs.map(e=>e.type+' : '+(e.heures?e.heures+' · ':'')+e.titre+(cl(e.classeId)?' ('+cl(e.classeId).nom+')':''))];
         if(at>now)out.push({id:idDe('m'+k),title:cours.length?'Aujourd’hui : '+nb(cours.length,'cours'):'Aujourd’hui',body:lignes[0]+(lignes.length>1?' (+'+(lignes.length-1)+')':''),largeBody:lignes.join('\n'),at})}
       if(r.appel)cours.forEach(c=>{if((c.appels||{})[k])return;const h=horaires(c);if(!h)return;
         const min=r.moment=='fin'&&h.fin?h.fin-10:r.moment=='debut'?h.debut+30:h.fin?Math.round((h.debut+h.fin)/2):h.debut+30,at=dateAt(k,min);
@@ -39,7 +39,7 @@ const Rappels=(()=>{
     etat:()=>erreur?'✗ '+erreur:perm.display!=='granted'?'Aucun rappel programmé : les notifications ne sont pas autorisées.':nb_+' rappel'+(nb_>1?'s':'')+' programmé'+(nb_>1?'s':'')+' pour les 21 prochains jours. Ouvrez l’appli au moins une fois toutes les 3 semaines.',
     async autoriser(){try{await LN().requestPermissions()}catch(e){}await appliquer()},
     async exact(){try{await LN().changeExactNotificationSetting()}catch(e){}setTimeout(rafraichir,1500)},
-    async tester(){try{await LN().schedule({notifications:[{id:1999999999,title:'Carnet du prof',body:'Test : les rappels fonctionnent ✓',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});message('Notification de test dans 5 secondes…')}catch(e){message('Test impossible : '+String(e&&e.message||e))}},
+    async tester(){try{await LN().schedule({notifications:[{id:1999999999,title:'TeachNote',body:'Test : les rappels fonctionnent ✓',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});message('Notification de test dans 5 secondes…')}catch(e){message('Test impossible : '+String(e&&e.message||e))}},
     async demarrer(){if(!dispo())return;try{if(!localStorage.getItem('carnet_rappels_demande')){localStorage.setItem('carnet_rappels_demande','1');await LN().requestPermissions()}}catch(e){}
       await appliquer();document.addEventListener('visibilitychange',()=>{if(!document.hidden)Rappels.planifier()})}}
 })();

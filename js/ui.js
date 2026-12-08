@@ -32,7 +32,7 @@ const ic=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="no
 function entete(titre,o={}){const r=o.retour;
 return`<header class="entete">${r?`<button class="retour" onclick="retour('${r[0]}','${r[1]||''}')">${ic('gauche')}${esc(r[2])}</button>`:''}<div class="ligne"><h1>${esc(titre)}</h1>${o.droite||''}</div>${o.sous?`<p class="sous">${o.sous}</p>`:''}${o.bas||''}</header>`}
 
-const LOGO='<svg class="logo" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1B6B57"/><path d="M150 112h170l62 62v206a26 26 0 0 1-26 26H150a26 26 0 0 1-26-26V138a26 26 0 0 1 26-26z" fill="#F7F4EE"/><path d="M320 112v36a26 26 0 0 0 26 26h36z" fill="#D9D3C4"/><g fill="#1B6B57"><rect x="164" y="214" width="170" height="20" rx="10"/><rect x="164" y="266" width="170" height="20" rx="10"/><rect x="164" y="318" width="110" height="20" rx="10"/></g><circle cx="378" cy="380" r="62" fill="#E0A030" stroke="#1B6B57" stroke-width="12"/><path d="m352 380 20 20 36-40" fill="none" stroke="#1F2430" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOGO='<svg class="logo" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1B6B57"/><rect x="132" y="92" width="268" height="328" rx="30" fill="#F7F4EE"/><g fill="#E0A030"><rect x="104" y="146" width="56" height="16" rx="8"/><rect x="104" y="204" width="56" height="16" rx="8"/><rect x="104" y="262" width="56" height="16" rx="8"/><rect x="104" y="320" width="56" height="16" rx="8"/></g><g stroke="#1B6B57" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M200 186H340"/><path d="M270 186V352"/></g><path d="M344 92h34v78l-17-16-17 16z" fill="#E0A030"/></svg>';
 const pastille=(t,c='')=>`<span class="pastille ${c}">${esc(t)}</span>`;
 
 function contact(role,nom,t){if(!nom&&!t)return'';const d=tel(t),q=esc(nom||role);
@@ -67,6 +67,6 @@ const JOURS_UI=[['lun','lundi','Lun'],['mar','mardi','Mar'],['mer','mercredi','M
 const champJours=v=>{const sel=joursDe(v&&v.jours||'');return`<fieldset class="jours"><legend>Jours de cours</legend><div class="jours-choix">${JOURS_UI.map(j=>`<label class="jc"><input type="checkbox" name="j_${j[0]}"${sel.includes(j[0])?' checked':''}><span>${j[2]}</span></label>`).join('')}</div></fieldset>`};
 function parseHeures(h){const m=[...String(h||'').matchAll(/(\d{1,2})\s*h\s*(\d{2})?/gi)],f=x=>String(x[1]).padStart(2,'0')+':'+(x[2]||'00');return{d:m[0]?f(m[0]):'',f:m[1]?f(m[1]):''}}
 const champHeures=v=>{const p=parseHeures(v&&v.heures);return`<div class="deux"><label>Début du cours<input type="time" name="h1" value="${p.d}"></label><label>Fin du cours<input type="time" name="h2" value="${p.f}"></label></div>`};
-const champ=(f,v)=>f[2]=='jours'?champJours(v):f[2]=='heures'?champHeures(v):champBase(f,v);
+const champ=(f,v)=>f[2]=='extra-debut'?'<div id="extraCours" class="pile">':f[2]=='extra-fin'?'</div>':f[2]=='jours'?champJours(v):f[2]=='heures'?champHeures(v):champBase(f,v);
 const joursTexte=o=>JOURS_UI.filter(j=>o['j_'+j[0]]).map(j=>j[1]).join(', ');
 const heureTexte=(a,b)=>{const f=t=>{const m=String(t).match(/(\d{1,2}):(\d{2})/);return m?(+m[1])+'h'+(m[2]=='00'?'':m[2]):''};const x=f(a),y=f(b);return x&&y?x+'–'+y:x};

@@ -3,7 +3,7 @@ let S={etabs:[],classes:[],saved:null},V={n:'auj'};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cl=id=>S.classes.find(c=>c.id==id),et=id=>S.etabs.find(e=>e.id==id);
-const nb=(n,m)=>n+' '+m+(n>1?'s':'');
+const nb=(n,m)=>n+' '+m+(n>1&&!/[sx]$/.test(m)?'s':'');
 const tel=t=>{const d=String(t||'').replace(/\D/g,'');return d.length==8?'223'+d:d};
 const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 function save(){Store.save(S);if(typeof Fichier!='undefined')Fichier.planifier();if(typeof Natif!='undefined')Natif.planifier();if(typeof Rappels!='undefined')Rappels.planifier()}

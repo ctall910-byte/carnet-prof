@@ -17,8 +17,8 @@ const MajApk=(()=>{
     busy=false;render()}
   async function installer(){const d=lire();if(!d.url){message('Aucun fichier APK dans la dernière version.');return}
     try{message('Téléchargement en cours…');const FS=P('Filesystem');
-      await FS.downloadFile({url:d.url,path:'maj/carnet-prof.apk',directory:'CACHE',recursive:true});
-      const u=await FS.getUri({directory:'CACHE',path:'maj/carnet-prof.apk'});
+      await FS.downloadFile({url:d.url,path:'maj/teachnote.apk',directory:'CACHE',recursive:true});
+      const u=await FS.getUri({directory:'CACHE',path:'maj/teachnote.apk'});
       await P('FileOpener').open({filePath:u.uri,contentType:'application/vnd.android.package-archive'})}
     catch(e){message('Installation impossible : '+String(e&&e.message||e));try{window.open(d.url,'_blank')}catch(x){}}}
   return{plusRecent,verifier,installer,installee:()=>inst,etat:lire,
