@@ -177,3 +177,19 @@ body.saisie .message{bottom:calc(var(--haut-bouton) + 3*var(--marge) + env(safe-
 .marque{font-weight:800;letter-spacing:-.01em}
 .marque span{color:var(--ocre)}
 .ligne>b{white-space:nowrap}
+
+/* Tâches et sélecteur Calendrier | Tâches */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.18);padding:4px;border-radius:var(--rayon-bouton);margin-top:12px}
+.seg button{min-height:44px;border:0;border-radius:11px;background:none;color:#fff;font-weight:800}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--vert)}
+.seg button[aria-pressed="true"]::before{content:'✓ '}
+.tache{display:flex;align-items:center;gap:12px}
+.tache.carte{padding:12px}
+.tache .carte-lien{flex:1;min-width:0}
+.tache.fait .titre-carte{text-decoration:line-through;color:var(--texte-2)}
+.coche{width:var(--zone-tactile);height:var(--zone-tactile);flex:none;border-radius:50%;border:2px solid var(--vert-lien);background:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.coche[aria-pressed="true"]{background:var(--vert);border-color:var(--vert)}
+.coche.mini{width:28px;height:28px;pointer-events:none}
+.etape{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--zone-tactile);background:none;border:0;text-align:left;font-weight:600;color:var(--texte)}
+.etape[aria-pressed="true"] span:last-child{text-decoration:line-through;color:var(--texte-2)}
+.etape[aria-pressed="true"] .coche{background:var(--vert);border-color:var(--vert)}

@@ -19,4 +19,4 @@ const decaler=(m,d)=>{const p=m.split('-').map(Number),x=new Date(p[0],p[1]-1+d,
 const dateCourte=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
 const navMois=(m,f)=>`<div class="ligne nav-mois"><button class="texte-blanc" aria-label="Mois précédent" onclick="${f}(-1)">${ic('gauche')}</button><b>${moisLib(m)}</b><button class="texte-blanc" aria-label="Mois suivant" onclick="${f}(1)">${ic('droite')}</button></div>`;
 const trier=c=>{c.eleves=(c.eleves||[]).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr',{sensitivity:'base'}))};
-const ini=()=>{S.paiements=S.paiements||[];S.heures=S.heures||{};S.evenements=S.evenements||[];S.classes.forEach(trier)};
+const ini=()=>{S.taches=S.taches||[];if(typeof migreRappels=='function')migreRappels();S.paiements=S.paiements||[];S.heures=S.heures||{};S.evenements=S.evenements||[];S.classes.forEach(trier)};

@@ -48,7 +48,7 @@ if(annuler)m.querySelector('button').onclick=()=>{m.remove();annuler()};
 tm=setTimeout(()=>m.remove(),annuler?7000:Math.max(2500,String(t).length*70))}
 
 /* champs = [nom, libellé, attributs, options] ; options = ['texte'] ou [['valeur','texte']] */
-const champBase=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8"></textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;
+const champBase=([n,l,a,o],v)=>`<label>${l}${o?`<select name="${n}">${o.map(p=>{const[k,t]=[].concat(p,p);return`<option value="${esc(k)}"${v&&v[n]==k?' selected':''}>${esc(t)}</option>`}).join('')}</select>`:a=='area'?`<textarea name="${n}" rows="8">${esc(v&&v[n]||'')}</textarea>`:`<input name="${n}" value="${esc(v&&v[n]!=null?v[n]:'')}" ${a||''}>`}</label>`;
 function form(t,f,v,ok,sup){const d=document.createElement('div');d.className='fond-modal';
 d.innerHTML=`<form class="feuille"><h2>${t}</h2>${f.map(x=>champ(x,v)).join('')}<button class="btn principal">Enregistrer</button>${sup?'<button type="button" class="btn danger" data-sup>Supprimer</button>':''}<button type="button" class="btn" data-ann>Annuler</button></form>`;
 pousse({m:1});document.body.appendChild(d);const fm=d.firstChild,fermer=()=>{d.remove();if(history.state&&history.state.m)history.back()};
