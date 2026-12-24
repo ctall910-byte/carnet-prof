@@ -1,3 +1,7 @@
+const parNom=(a,b)=>a.nom.localeCompare(b.nom,'fr',{numeric:true,sensitivity:'base'});
+/* Monter ou descendre une classe (dans son établissement si les classes sont regroupées). */
+function deplacer(id,sens){const c=cl(id),l=S.classes.filter(x=>!cfg().grouper||x.etabId==c.etabId),o=l[l.indexOf(c)+sens];if(!o)return;
+  const i=S.classes.indexOf(c),j=S.classes.indexOf(o);S.classes[i]=o;S.classes[j]=c;save();render()}
 /* Écran « Classes » (liste), fiche d'une classe, élèves, import et export Excel. */
 const horaire=c=>esc([c.jours,c.heures].filter(Boolean).join(' · ')||'Jours et heures à renseigner');
 
@@ -8,6 +12,8 @@ function listeClasses(){const q=(V.q||'').trim().toLowerCase();
 if(!S.etabs.length)return vide('classes','Aucun établissement pour l’instant. Commençons par le premier.','<button class="btn principal" onclick="editEtab()">Ajouter un établissement</button><label class="btn">Restaurer une sauvegarde<input type="file" hidden onchange="restore(this.files[0])"></label>');
 if(!S.classes.length)return vide('classes','Aucune classe pour l’instant. Créons la première.');
 const l=S.classes.filter(c=>!q||(c.nom+' '+((et(c.etabId)||{}).nom||'')).toLowerCase().includes(q));
+if(cfg().ordre=='auto')l.sort(parNom);
+if(l.length&&cfg().grouper)return S.etabs.map(e=>{const g=l.filter(c=>c.etabId==e.id);return g.length?`<h2 class="section">${esc(e.nom)}</h2>${g.map(carteClasse).join('')}`:''}).join('');
 return l.length?l.map(carteClasse).join(''):'<p class="secondaire-texte">Aucune classe trouvée.</p>'}
 
 function eClasses(){const vieux=S.etabs.length&&(!S.saved||Date.now()-S.saved>7*864e5);
@@ -23,12 +29,10 @@ function editClasse(id){const v=id?cl(id):null;
 
 function eClasse(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
 const e=et(c.etabId)||{};
-const eleves=c.eleves.map((x,i)=>`<div class="eleve"><span class="nom">${i+1}. ${esc(x.nom)}</span><button class="x" aria-label="Modifier ${esc(x.nom)}" onclick="editEleve('${c.id}','${x.id}')">${ic('crayon',20)}</button><button class="x" aria-label="Retirer ${esc(x.nom)}" onclick="delEleve('${c.id}','${x.id}')">${ic('x',20)}</button></div>`).join('');
 return entete(c.nom,{retour:['classes','','Classes'],droite:`<button class="texte-blanc" onclick="editClasse('${c.id}')">${ic('crayon',20)} Modifier</button>`,sous:`${esc(e.nom||'')} · ${horaire(c)}`})
-+`<main class="contenu"><div class="outils"><button class="tuile" onclick="go('cahier','${c.id}')">${ic('livre',22)}<span>Cahier de texte (${(c.cahier||[]).length})</span></button><button class="tuile" onclick="go('appels','${c.id}')">${ic('listecoche',22)}<span>Appels (${Object.keys(c.appels||{}).length})</span></button><button class="tuile" onclick="addEleve('${c.id}')">${ic('eleveplus',22)}<span>Ajouter un élève</span></button><label class="tuile">${ic('haut',22)}<span>Importer Excel</span><input type="file" accept=".xlsx,.xls,.csv" hidden onchange="importXls('${c.id}',this.files[0])"></label><button class="tuile" onclick="pasteList('${c.id}')">${ic('presse',22)}<span>Coller une liste</span></button><button class="tuile" onclick="go('exportnotes','${c.id}')">${ic('bas',22)}<span>Exporter les notes</span></button></div>
++`<main class="contenu"><div class="outils"><button class="tuile" onclick="go('cahier','${c.id}')">${ic('livre',22)}<span>Cahier de texte (${(c.cahier||[]).length})</span></button><button class="tuile" onclick="go('appels','${c.id}')">${ic('listecoche',22)}<span>Appels (${Object.keys(c.appels||{}).length})</span></button><button class="tuile" onclick="go('eleves','${c.id}')">${ic('eleves',22)}<span>Élèves (${c.eleves.length})</span></button><button class="tuile" onclick="go('exportnotes','${c.id}')">${ic('bas',22)}<span>Exporter les notes</span></button></div>
 ${c.resp||c.respTel?`<div class="carte">${contact('Responsable',c.resp,c.respTel)}</div>`:''}
 <button class="btn" onclick="go('notesliste','${c.id}')">Notes (${c.devoirs.length})</button>
-<h2 class="section">Élèves (${c.eleves.length})</h2>${eleves?`<div class="carte">${eleves}</div>`:'<p class="secondaire-texte">Aucun élève. Importez un fichier Excel ou collez une liste.</p>'}
 <button class="btn danger" onclick="delClasse('${c.id}')">Supprimer cette classe</button></main>
 <button class="flottant" onclick="addDevoir('${c.id}')">${ic('plus',20)} Note</button>`}
 

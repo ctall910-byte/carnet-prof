@@ -1,0 +1,7 @@
+/* Écran « Élèves » d'une classe : ajouter, importer, modifier, retirer. */
+function eEleves(){const c=cl(V.id);if(!c){V={n:'classes'};return eClasses()}
+const l=c.eleves.map((x,i)=>`<div class="eleve"><span class="nom">${i+1}. ${esc(x.nom)}</span><button class="x" aria-label="Modifier ${esc(x.nom)}" onclick="editEleve('${c.id}','${x.id}')">${ic('crayon',20)}</button><button class="x" aria-label="Retirer ${esc(x.nom)}" onclick="delEleve('${c.id}','${x.id}')">${ic('x',20)}</button></div>`).join('');
+return entete('Élèves ('+c.eleves.length+')',{retour:['classe',c.id,c.nom],sous:esc(c.nom),bas:`<label class="recherche">${ic('loupe',20)}<input type="search" placeholder="Rechercher un élève" aria-label="Rechercher un élève" oninput="chercherEleve(this.value)"></label>`})
++`<main class="contenu"><div class="outils"><label class="tuile">${ic('haut',22)}<span>Importer Excel</span><input type="file" accept=".xlsx,.xls,.csv" hidden onchange="importXls('${c.id}',this.files[0])"></label><button class="tuile" onclick="pasteList('${c.id}')">${ic('presse',22)}<span>Coller une liste</span></button></div>
+${l?`<div class="carte">${l}</div>`:vide('eleves','Aucun élève. Ajoutez-en un, importez un fichier Excel ou collez une liste.')}</main><button class="flottant" onclick="addEleve('${c.id}')">${ic('plus',20)} Élève</button>`}
+function chercherEleve(q){q=q.trim().toLowerCase();document.querySelectorAll('.eleve').forEach(e=>e.style.display=e.querySelector('.nom').textContent.toLowerCase().includes(q)?'':'none')}

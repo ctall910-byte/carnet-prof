@@ -9,6 +9,7 @@ argent:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12"
 plus3:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
 loupe:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
 gauche:'<path d="m15 18-6-6 6-6"/>',droite:'<path d="m9 18 6-6-6-6"/>',
+monter:'<path d="m18 15-6-6-6 6"/>',descendre:'<path d="m6 9 6 6 6-6"/>',
 plus:'<path d="M5 12h14M12 5v14"/>',coche:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
 crayon:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
 immeuble:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>',
@@ -60,7 +61,9 @@ const i=fm.querySelector('input,textarea');if(i)i.focus()}
 /* Petite fenêtre de choix : btns = [[texte, action, 'danger'?]] */
 function choix(titre,texte,btns){pousse({m:1});const d=document.createElement('div');d.className='fond-modal';
   d.innerHTML=`<div class="feuille"><h2>${esc(titre)}</h2><p>${esc(texte)}</p>${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div>`;
-  document.body.appendChild(d);d.querySelectorAll('button').forEach(x=>x.onclick=()=>{const f=btns[x.dataset.i][1];d.remove();if(history.state&&history.state.m)history.back();f()})}
+  document.body.appendChild(d);d.querySelectorAll('button').forEach(x=>x.onclick=()=>{const f=btns[x.dataset.i][1];d.remove();
+    /* Le retour arrière arrive en différé : on attend qu'il soit passé avant d'agir, sinon il ferme la fenêtre suivante. */
+    if(history.state&&history.state.m){addEventListener('popstate',()=>setTimeout(f),{once:true});history.back()}else f()})}
 
 /* Champs spéciaux d'une classe : jours (cases à cocher) et heures (début, fin). */
 const JOURS_UI=[['lun','lundi','Lun'],['mar','mardi','Mar'],['mer','mercredi','Mer'],['jeu','jeudi','Jeu'],['ven','vendredi','Ven'],['sam','samedi','Sam'],['dim','dimanche','Dim']];

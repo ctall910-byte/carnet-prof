@@ -10,6 +10,13 @@ const GUIDE_PAGES=[
  {t:'7. Tâches et rappels',i:'listecoche',p:['Dans Calendrier, choisissez « Tâches » en haut pour noter ce que vous avez à faire (corriger les copies, préparer une interrogation) avec une échéance, par exemple « au prochain cours », et des étapes à cocher.','Dans Plus, Rappels, vous composez vos notifications. Elles ont des boutons : « Fait » ou « Pas encore ».']},
  {t:'8. Sauvegardez !',i:'bas',p:['Vos données sont dans votre téléphone. Faites une sauvegarde de temps en temps : Plus, Sauvegarde et restauration.','Dans l’application Android, une copie automatique est faite dans le dossier Documents, TeachNote.']}];
 const NOUVEAUTES=[
+ {v:'10.3',titre:'Notes, élèves et classes',points:[
+  {t:'Modifier une note',c:'Sur l’écran de la note, « Modifier » : titre, type, trimestre et barème.'},
+  {t:'Page Élèves',c:'Dans une classe, le bouton « Élèves » ouvre la liste avec recherche, ajout et import.'},
+  {t:'Note de classe calculée',c:'Dans Notes, « Calculer la note de classe » : moyenne ou plus grande, sur 20.'},
+  {t:'Classes rangées',c:'Plus, Réglages : regroupement par établissement et ordre des classes.',va:'reglages'}]},
+ {v:'10.2',titre:'Correction des rappels',points:[
+  {t:'Ajouter un rappel',c:'Le formulaire reste maintenant ouvert après le choix du modèle : vous pouvez enregistrer votre rappel.',va:'rappels'}]},
  {v:'10.1',titre:'Tâches et rappels interactifs',points:[
   {t:'Tâches dans le Calendrier',c:'Calendrier, bouton « Tâches » en haut : notez ce que vous avez à faire, avec une échéance (une date, ou « au prochain cours »), un niveau et des étapes à cocher. Les statuts : À faire, En cours, Fait.',va:'cal'},
   {t:'Rappels à composer',c:'Plus, Rappels : ajoutez autant de rappels que vous voulez à partir de modèles (résumé du matin, appel non fait, fin de cours, veille de devoir, tâche avant l’échéance, rappel libre).',va:'rappels'},
